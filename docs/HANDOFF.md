@@ -8,7 +8,7 @@
 
 ## 1. TL;DR
 
-A CodeRabbit code review was run against the most recent commit on `main`
+An AI code review was run against the most recent commit on `main`
 (`add176a chore: add production deployment config`). It surfaced **11 findings**
 (4 critical, 4 major, 2 minor, 1 dup-of-critical). **All 11 were fixed,
 verified, committed, pushed, and opened as a PR.**
@@ -52,12 +52,11 @@ so the PR diff is exactly the intended 11-file change.
 
 ## 3. What was reviewed and how
 
-- Tool: **CodeRabbit CLI** v0.6.1 (`coderabbit review --agent --base origin/main`),
-  authenticated as `johnnyrobot` (Pro+ plan).
+- Tool: an **AI code-review CLI** (since retired — see note below).
 - Scope: the single commit ahead of `origin/main` at session start
   (`add176a`, the production deployment config). Working tree was clean.
 - Every finding was **manually verified against the actual code** before fixing —
-  a few were downgraded in severity vs. CodeRabbit's label (noted below).
+  a few were downgraded in severity vs. the tool's label (noted below).
 
 ---
 
@@ -179,8 +178,7 @@ gh pr view 3 --web                   # open the PR
 cd frontend && npx tsc --noEmit                       # expect exit 0
 docker compose -f docker-compose.prod.yml config      # needs a .env present
 
-# Re-run the review (CodeRabbit CLI v0.6.1, authed as johnnyrobot)
-coderabbit review --agent --base origin/main
+# (The AI review CLI originally used here has been removed from this machine.)
 ```
 
 > Note: this doc lives at `docs/HANDOFF.md` and is committed on the
