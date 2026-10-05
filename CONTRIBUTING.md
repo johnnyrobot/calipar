@@ -10,8 +10,7 @@ cp .env.example .env        # fill in Firebase + Google AI keys
 docker-compose up -d        # frontend :3000, backend :8000, db :5432
 ```
 
-Or run each service manually — see [`README`](./README.md) / [`CLAUDE.md`](./CLAUDE.md)
-and `docs/` for the full setup.
+Or run each service manually — see the [`README`](./README.md) for the full setup.
 
 ### Frontend (`frontend/`)
 ```bash
@@ -49,7 +48,7 @@ python -m pytest             # tests
   (`@typescript-eslint/no-explicit-any` is an error). Python follows the existing
   module/router/service layout.
 - **Tests:** add or update tests for behavioural changes where a suite exists.
-- **Docs:** update `docs/` and `.env.example` when you change configuration or setup.
+- **Docs:** update the README and `.env.example` when you change configuration or setup.
 - **Secrets:** never commit `.env`, service-account JSON, API keys, or personal data.
 
 ## Reporting bugs & requesting features

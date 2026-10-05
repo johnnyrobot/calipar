@@ -43,9 +43,7 @@ flowchart LR
 ```
 
 Static requests bypass Worker execution. The Worker has no server-side
-application database and no Cloudflare storage binding. Details and trust
-boundaries are in [Architecture](docs/ARCHITECTURE.md) and
-[Privacy and AI](docs/PRIVACY_AND_AI.md).
+application database and no Cloudflare storage binding.
 
 ## Requirements
 
@@ -114,9 +112,6 @@ Never use production credentials in browser-visible variables.
 | `npm run verify` | Main local release gate, including E2E |
 | `npm run verify:full` | Main gate plus accessibility and Lighthouse |
 
-See [Testing and evaluation](docs/TESTING.md) for the scenario matrix, evidence,
-and the evaluate-fix-repeat procedure.
-
 ## AI configuration
 
 The browser cannot select a model, provider, plugin, tool, price, or token
@@ -142,9 +137,7 @@ AI_SESSION_SECRET
 TURNSTILE_SECRET_KEY
 ```
 
-`TURNSTILE_SITE_KEY` is public configuration, not a secret. Follow
-[Cloudflare release runbook](docs/CLOUDFLARE_DEPLOY.md) for audited secret
-creation, immutable previews, promotion, and rollback.
+`TURNSTILE_SITE_KEY` is public configuration, not a secret.
 
 ## CI integration
 
@@ -171,9 +164,6 @@ its name. The release workflow is:
 6. Test the exact returned preview URL.
 7. Promote that exact version ID, then repeat production smoke tests.
 8. Retain the previous verified version ID for rollback.
-
-The exact guarded commands and required confirmations are documented in
-[Cloudflare release runbook](docs/CLOUDFLARE_DEPLOY.md).
 
 ## License and branding
 
