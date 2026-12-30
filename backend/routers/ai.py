@@ -8,6 +8,7 @@ Features:
 """
 
 import time
+from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from typing import Optional, List
 from uuid import UUID
@@ -28,35 +29,59 @@ from services.ai_cache import ai_cache
 router = APIRouter()
 
 
-async def check_rate_limit_dependency(
-    session: Session = Depends(get_session),
-    current_user: User = Depends(get_current_user),
-):
-    """
-    FastAPI dependency to check rate limits before AI endpoints.
-    Raises HTTPException 429 if rate limit exceeded.
-    """
+def check_rate_limit_dependency(endpoint: AIEndpoint):
+    async def check(
+        session: Session = Depends(get_session),
+        current_user: User = Depends(get_current_user),
+    ):
+        """
+        FastAPI dependency to check rate limits before AI endpoints.
+        Raises HTTPException 429 if rate limit exceeded.
+        """
+        try:
+            await rate_limiter.check_rate_limit(session, current_user, endpoint)
+            return track_usage(session, current_user, endpoint)
+        except RateLimitExceeded as e:
+            raise HTTPException(
+                status_code=429,
+                detail={
+                    "error": "rate_limit_exceeded",
+                    "message": str(e),
+                    "limit_type": e.limit_type,
+                    "current_count": e.current_count,
+                    "limit": e.limit,
+                    "reset_time": e.reset_time.isoformat(),
+                },
+                headers={
+                    "X-RateLimit-Limit": str(e.limit),
+                    "X-RateLimit-Remaining": "0",
+                    "X-RateLimit-Reset": e.reset_time.isoformat(),
+                    "Retry-After": str(int((e.reset_time - datetime.utcnow()).total_seconds())),
+                },
+            )
+
+    return check
+
+
+@asynccontextmanager
+async def track_usage(session: Session, user: User, endpoint: AIEndpoint):
+    """Record one admitted operation, including failed or interrupted streams."""
+    start = time.monotonic()
+    error = None
     try:
-        # Note: endpoint will be set by the actual route
-        await rate_limiter.check_rate_limit(session, current_user, AIEndpoint.CHAT)
-        return current_user
-    except RateLimitExceeded as e:
-        raise HTTPException(
-            status_code=429,
-            detail={
-                "error": "rate_limit_exceeded",
-                "message": str(e),
-                "limit_type": e.limit_type,
-                "current_count": e.current_count,
-                "limit": e.limit,
-                "reset_time": e.reset_time.isoformat(),
-            },
-            headers={
-                "X-RateLimit-Limit": str(e.limit),
-                "X-RateLimit-Remaining": "0",
-                "X-RateLimit-Reset": e.reset_time.isoformat(),
-                "Retry-After": str(int((e.reset_time - datetime.utcnow()).total_seconds())),
-            },
+        yield
+    except BaseException as exc:
+        error = type(exc).__name__
+        raise
+    finally:
+        await rate_limiter.record_usage(
+            session=session,
+            user=user,
+            endpoint=endpoint,
+            model_name=gemini_service.model_name if gemini_service.is_available else "mock",
+            response_time_ms=int((time.monotonic() - start) * 1000),
+            success=error is None,
+            error_message=error,
         )
 
 
@@ -132,27 +157,13 @@ class SocraticResponse(BaseModel):
 @router.post("/analyze", response_model=AnalyzeResponse)
 async def analyze_trends(
     request: AnalyzeRequest,
-    session: Session = Depends(get_session),
-    current_user: User = Depends(get_current_user),
+    usage=Depends(check_rate_limit_dependency(AIEndpoint.ANALYZE)),
 ):
     """
     Analyze data trends using Gemini.
     Returns insights, trends, and recommendations.
     """
-    # Check rate limit
-    try:
-        await rate_limiter.check_rate_limit(session, current_user, AIEndpoint.ANALYZE)
-    except RateLimitExceeded as e:
-        raise HTTPException(
-            status_code=429,
-            detail={"error": "rate_limit_exceeded", "message": str(e)},
-        )
-
-    start_time = time.time()
-    success = True
-    error_msg = None
-
-    try:
+    async with usage:
         result = await gemini_service.analyze_trends(
             data=request.data,
             context=request.context,
@@ -163,92 +174,75 @@ async def analyze_trends(
             trends=result.get("trends", []),
             recommendations=result.get("recommendations", []),
         )
-    except Exception as e:
-        success = False
-        error_msg = str(e)
-        raise
-    finally:
-        # Record usage
-        response_time_ms = int((time.time() - start_time) * 1000)
-        await rate_limiter.record_usage(
-            session=session,
-            user=current_user,
-            endpoint=AIEndpoint.ANALYZE,
-            model_name=gemini_service.model_name if gemini_service.is_available else "mock",
-            response_time_ms=response_time_ms,
-            success=success,
-            error_message=error_msg,
-        )
 
 
 @router.post("/expand", response_model=ExpandResponse)
 async def expand_narrative(
     request: ExpandRequest,
-    session: Session = Depends(get_session),
-    current_user: User = Depends(get_current_user),
+    usage=Depends(check_rate_limit_dependency(AIEndpoint.EXPAND)),
 ):
     """
     Expand bullet points into formal academic narrative.
     """
-    result = await gemini_service.expand_narrative(
-        bullets=request.bullets,
-        context=request.context,
-        tone=request.tone,
-    )
-    return ExpandResponse(
-        narrative=result.get("narrative", ""),
-        word_count=result.get("word_count", 0),
-    )
+    async with usage:
+        result = await gemini_service.expand_narrative(
+            bullets=request.bullets,
+            context=request.context,
+            tone=request.tone,
+        )
+        return ExpandResponse(
+            narrative=result.get("narrative", ""),
+            word_count=result.get("word_count", 0),
+        )
 
 
 @router.post("/equity-check", response_model=EquityCheckResponse)
 async def equity_check(
     request: EquityCheckRequest,
-    session: Session = Depends(get_session),
-    current_user: User = Depends(get_current_user),
+    usage=Depends(check_rate_limit_dependency(AIEndpoint.EQUITY_CHECK)),
 ):
     """
     Run equity lens analysis on review content.
     Identifies gaps and suggests ISMP Goal 3 alignments.
     """
-    result = await gemini_service.equity_check(
-        section_content=request.section_content,
-        program_data=request.program_data,
-    )
-    return EquityCheckResponse(
-        gaps_detected=result.get("gaps_detected", []),
-        suggestions=result.get("suggestions", []),
-        ismp_alignments=result.get("ismp_alignments", []),
-        accjc_references=result.get("accjc_references", []),
-    )
+    async with usage:
+        result = await gemini_service.equity_check(
+            section_content=request.section_content,
+            program_data=request.program_data,
+        )
+        return EquityCheckResponse(
+            gaps_detected=result.get("gaps_detected", []),
+            suggestions=result.get("suggestions", []),
+            ismp_alignments=result.get("ismp_alignments", []),
+            accjc_references=result.get("accjc_references", []),
+        )
 
 
 @router.post("/chat", response_model=ChatResponse)
 async def compliance_chat(
     request: ChatRequest,
-    session: Session = Depends(get_session),
-    current_user: User = Depends(get_current_user),
+    usage=Depends(check_rate_limit_dependency(AIEndpoint.CHAT)),
 ):
     """
     Compliance Copilot (Mission-Bot) RAG chat.
     Retrieves information from ACCJC standards and ISMP documents.
     """
-    result = await gemini_service.chat(
-        message=request.message,
-        conversation_history=request.conversation_history,
-    )
-    return ChatResponse(
-        response=result.get("response", ""),
-        citations=result.get("citations", []),
-        rag_enabled=result.get("rag_enabled", False),
-    )
+    async with usage:
+        result = await gemini_service.chat(
+            message=request.message,
+            conversation_history=request.conversation_history,
+        )
+        return ChatResponse(
+            response=result.get("response", ""),
+            citations=result.get("citations", []),
+            rag_enabled=result.get("rag_enabled", False),
+        )
 
 
 @router.post("/chat/stream")
 async def compliance_chat_stream(
     request: ChatRequest,
-    session: Session = Depends(get_session),
-    current_user: User = Depends(get_current_user),
+    usage=Depends(check_rate_limit_dependency(AIEndpoint.CHAT_STREAM)),
 ):
     """
     Streaming version of Compliance Copilot chat.
@@ -268,13 +262,13 @@ async def compliance_chat_stream(
     async def generate():
         """Generate SSE events from chat stream."""
         try:
-            async for chunk in gemini_service.chat_stream(
-                message=request.message,
-                conversation_history=request.conversation_history,
-            ):
-                # Format as SSE event
-                yield f"data: {chunk}\n\n"
-            # Send completion event
+            async with usage:
+                async for chunk in gemini_service.chat_stream(
+                    message=request.message,
+                    conversation_history=request.conversation_history,
+                ):
+                    # Format as SSE event
+                    yield f"data: {chunk}\n\n"
             yield "data: [DONE]\n\n"
         except Exception as e:
             yield f"data: [ERROR] {str(e)}\n\n"
@@ -293,22 +287,22 @@ async def compliance_chat_stream(
 @router.post("/socratic", response_model=SocraticResponse)
 async def socratic_guidance(
     request: SocraticRequest,
-    session: Session = Depends(get_session),
-    current_user: User = Depends(get_current_user),
+    usage=Depends(check_rate_limit_dependency(AIEndpoint.SOCRATIC)),
 ):
     """
     Socratic questioning mode for guided reflection.
     """
-    result = await gemini_service.socratic_guidance(
-        section_key=request.section_key,
-        current_content=request.current_content,
-        data_context=request.data_context,
-    )
-    return SocraticResponse(
-        question=result.get("question", ""),
-        follow_up_prompts=result.get("follow_up_prompts", []),
-        suggested_data_exploration=result.get("suggested_data_exploration"),
-    )
+    async with usage:
+        result = await gemini_service.socratic_guidance(
+            section_key=request.section_key,
+            current_content=request.current_content,
+            data_context=request.data_context,
+        )
+        return SocraticResponse(
+            question=result.get("question", ""),
+            follow_up_prompts=result.get("follow_up_prompts", []),
+            suggested_data_exploration=result.get("suggested_data_exploration"),
+        )
 
 
 @router.get("/status")
