@@ -28,4 +28,3 @@ openpyxl==3.1.2
 
 # Testing
 pytest==8.0.0
-pytest-asyncio==0.21.1
