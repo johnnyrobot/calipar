@@ -8,7 +8,7 @@ const eslintConfig = [
   ...next,
   ...typescript,
   {
-    ignores: [".next/**", "node_modules/**", "e2e/**"],
+    ignores: [".next/**", "node_modules/**"],
   },
   {
     // First-time linting (Next 16 removed `next lint`; this repo had no ESLint config)
