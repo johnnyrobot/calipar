@@ -36,15 +36,3 @@ export type { RichTextEditorProps } from './RichTextEditor';
 
 // Autosave Indicator
 export { AutosaveIndicator } from './AutosaveIndicator';
-
-// Table
-export { Table } from './Table';
-export type { TableProps, TableColumn } from './Table';
-
-// Pagination
-export { Pagination, PageSizeSelector } from './Pagination';
-export type { PaginationProps, PageSizeSelectorProps } from './Pagination';
-
-// Tabs
-export { Tabs, TabList, Tab, TabPanels, TabPanel, PillTabs } from './Tabs';
-export type { TabsProps, TabListProps, TabProps, TabPanelsProps, TabPanelProps, TabItem, PillTabsProps } from './Tabs';
