@@ -47,7 +47,7 @@ application database and no Cloudflare storage binding.
 
 ## Requirements
 
-- Node.js 20.9 or newer, but earlier than Node 23
+- Node.js 22.19 or newer, but earlier than Node 23
 - npm 10 or newer
 - Chromium and WebKit Playwright browsers for the complete test suite
 - Wrangler authentication only for Cloudflare dry runs and release operations
@@ -141,11 +141,7 @@ TURNSTILE_SECRET_KEY
 
 ## CI integration
 
-The template at `.github/workflows/pwa-demo-ci.yml` is written for the current
-parent repository, where this package lives at `calipar_pwa_demo/`. GitHub does
-not execute workflows from a nested `.github` directory. When integration is
-approved, copy the template to the parent repository's root `.github/workflows`
-directory without changing its working-directory boundary.
+The workflow lives at the repository root in `.github/workflows/pwa-demo-ci.yml` and runs with `calipar_pwa_demo/` as its working directory.
 
 The main CI job never deploys or requires production secrets. The optional
 Cloudflare dry-run job runs only when explicitly dispatched and requires a
