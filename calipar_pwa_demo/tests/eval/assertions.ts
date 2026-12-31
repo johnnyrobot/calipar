@@ -20,7 +20,7 @@ function normalise(value: string): string {
  * Every figure the model states must trace back to a supplied one.
  *
  * A bare percentage is ungrounded unless the same digits appear in the
- * evidence: `CONTEXT.md` defines a Rate as always reported with both of its
+ * evidence: (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/CONTEXT.md) defines a Rate as always reported with both of its
  * counts, "because the denominator is what makes an equity claim readable".
  * A model that turns "812 of 1,004" into "81%" has dropped the thing that made
  * the claim checkable, so the percentage is treated as invented.

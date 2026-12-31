@@ -15,7 +15,7 @@ import { plainTextFromHtml } from "../utils/sanitize";
 /** Every program review is written in the same six sections. */
 export const REQUIRED_REVIEW_SECTIONS = REVIEW_SECTION_KEYS.length;
 
-/** A review is open until it reaches one of these. See CONTEXT.md. */
+/** A review is open until it reaches one of these. See (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/CONTEXT.md). */
 const CONCLUDED_REVIEW_STATUSES: ReviewStatus[] = ["validated", "approved"];
 /** An action plan is open until it reaches one of these. */
 const CONCLUDED_PLAN_STATUSES: ActionPlanStatus[] = [
@@ -35,7 +35,7 @@ export interface ReviewSubmissionValidation {
 
 /**
  * A section is complete when its author has marked it complete *and* it has
- * content. A section ticked but left empty is not complete — see CONTEXT.md.
+ * content. A section ticked but left empty is not complete — see (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/CONTEXT.md).
  */
 export function validateReviewSubmission(
   review: ReviewRecord,
@@ -75,13 +75,13 @@ export interface ReviewRow {
  * Everything the interface needs to know about a workspace that is not itself
  * a stored record. Each value is a function of one reading of the workspace, so
  * two of them shown together can never disagree — see
- * `docs/adr/0001-derivations-read-the-workspace-once.md`.
+ * (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/docs/adr/0001-derivations-read-the-workspace-once.md).
  *
  * A field belongs here because it is a fact about the domain, never because a
  * page's markup wanted that shape:
- * `docs/adr/0002-derived-values-fill-the-existing-workspace-slot.md`.
+ * (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/docs/adr/0002-derived-values-fill-the-existing-workspace-slot.md).
  * Rates carry their counts rather than a rounded percentage:
- * `docs/adr/0003-rates-carry-their-counts.md`.
+ * (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/docs/adr/0003-rates-carry-their-counts.md).
  */
 export interface WorkspaceDerivations {
   /** Most recently updated first — how a program lead resumes work. */

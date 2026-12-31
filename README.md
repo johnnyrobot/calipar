@@ -3,7 +3,7 @@
 AI-Enhanced Program Review and Integrated Planning Platform for educational institutions.
 
 ![CALIPAR](https://img.shields.io/badge/CALIPAR-v1.0-blue)
-![Next.js](https://img.shields.io/badge/Next.js-14+-black)
+![Next.js](https://img.shields.io/badge/Next.js-16-black)
 ![Python](https://img.shields.io/badge/Python-3.11+-green)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue)
 
@@ -31,7 +31,7 @@ readouts. Screens were authored in [Paper](https://paper.design) and exported to
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/calipar.git
+git clone https://github.com/johnnyrobot/calipar.git
 cd calipar
 
 # Copy environment template
@@ -119,7 +119,7 @@ Demo users (with "demo" in email) get:
 ## Tech Stack
 
 **Frontend:**
-- Next.js 14+ with App Router
+- Next.js 16 with App Router
 - TypeScript
 - Tailwind CSS
 - Firebase SDK
@@ -132,7 +132,6 @@ Demo users (with "demo" in email) get:
 
 **Infrastructure:**
 - Docker Compose
-- Nginx (production)
 
 ## License
 

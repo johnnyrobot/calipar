@@ -1,7 +1,6 @@
 'use client';
 
 import { ReactNode } from 'react';
-import { ToastProvider } from '@/components/ui/Toast';
 import { AuthProvider } from '@/lib/auth-context';
 
 interface ProvidersProps {
@@ -11,9 +10,7 @@ interface ProvidersProps {
 export function Providers({ children }: ProvidersProps) {
   return (
     <AuthProvider>
-      <ToastProvider>
-        {children}
-      </ToastProvider>
+      {children}
     </AuthProvider>
   );
 }

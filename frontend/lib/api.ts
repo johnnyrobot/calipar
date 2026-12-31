@@ -289,22 +289,6 @@ class ApiClient {
     });
   }
 
-  async getMe() {
-    return this.request('/api/auth/me');
-  }
-
-  async seedUser(userData: {
-    firebase_uid: string;
-    email: string;
-    full_name: string;
-    role?: string;
-  }) {
-    return this.request('/api/auth/seed', {
-      method: 'POST',
-      body: JSON.stringify(userData),
-    });
-  }
-
   // Reviews endpoints
   async listReviews(filters?: { orgId?: string; status?: string }) {
     const params = new URLSearchParams();
@@ -343,43 +327,7 @@ class ApiClient {
   }
 
   // Sections endpoints
-  async listSections(reviewId: string) {
-    return this.request(`/api/reviews/${reviewId}/sections`);
-  }
-
-  async updateSection(reviewId: string, sectionKey: string, data: {
-    content?: string;
-    status?: string;
-    ai_drafts?: object;
-  }) {
-    return this.request(`/api/reviews/${reviewId}/sections/${sectionKey}`, {
-      method: 'PATCH',
-      body: JSON.stringify(data),
-    });
-  }
-
   // AI endpoints
-  async analyzeTrends(data: { data: object; context?: string; focus_areas?: string[] }) {
-    return this.request('/api/ai/analyze', {
-      method: 'POST',
-      body: JSON.stringify(data),
-    });
-  }
-
-  async expandNarrative(data: { bullets: string[]; context?: string; tone?: string }) {
-    return this.request('/api/ai/expand', {
-      method: 'POST',
-      body: JSON.stringify(data),
-    });
-  }
-
-  async equityCheck(reviewId: string, sectionContent: object) {
-    return this.request('/api/ai/equity-check', {
-      method: 'POST',
-      body: JSON.stringify({ review_id: reviewId, section_content: sectionContent }),
-    });
-  }
-
   async chat(message: string, conversationHistory?: object[]) {
     return this.request('/api/ai/chat', {
       method: 'POST',
@@ -394,12 +342,6 @@ class ApiClient {
 
   async getEnrollment(term: string) {
     return this.request(`/api/data/enrollment?term=${encodeURIComponent(term)}`);
-  }
-
-  async compareEnrollment(term1: string, term2: string) {
-    return this.request(
-      `/api/data/enrollment/compare?term1=${encodeURIComponent(term1)}&term2=${encodeURIComponent(term2)}`
-    );
   }
 
   async getSuccessData(discipline: string, term?: string) {
@@ -428,10 +370,6 @@ class ApiClient {
       method: 'POST',
       body: JSON.stringify(data),
     });
-  }
-
-  async getActionPlan(id: string) {
-    return this.request(`/api/action-plans/${id}`);
   }
 
   async updateActionPlan(id: string, data: {
@@ -481,10 +419,6 @@ class ApiClient {
     return this.request(`/api/resources${params}`);
   }
 
-  async getResourceSummary() {
-    return this.request('/api/resources/summary');
-  }
-
   async updateResourcePriority(id: string, priority: number) {
     return this.request(`/api/resources/${id}/priority`, {
       method: 'PATCH',
@@ -504,16 +438,6 @@ class ApiClient {
     return this.request(`/api/reviews/${reviewId}/validate`, {
       method: 'POST',
       body: JSON.stringify({ rubric_scores: rubricScores, comments }),
-    });
-  }
-
-  async getValidationScores(reviewId: string) {
-    return this.request(`/api/reviews/${reviewId}/validation-scores`);
-  }
-
-  async approveReview(reviewId: string) {
-    return this.request(`/api/reviews/${reviewId}/approve`, {
-      method: 'POST',
     });
   }
 
@@ -572,9 +496,6 @@ class ApiClient {
   }
 
   // Health check
-  async healthCheck() {
-    return this.request('/api/health');
-  }
 }
 
 export const api = new ApiClient(API_URL);

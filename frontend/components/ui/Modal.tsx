@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, ReactNode, useEffect, useCallback } from 'react';
+import { ReactNode, useEffect, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import { X } from 'lucide-react';
 
@@ -144,65 +144,6 @@ export function Modal({
         )}
       </div>
     </div>
-  );
-}
-
-// ============ Confirm Dialog ============
-export interface ConfirmDialogProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onConfirm: () => void;
-  title: string;
-  message: string;
-  confirmText?: string;
-  cancelText?: string;
-  variant?: 'danger' | 'primary';
-  isLoading?: boolean;
-}
-
-export function ConfirmDialog({
-  isOpen,
-  onClose,
-  onConfirm,
-  title,
-  message,
-  confirmText = 'Confirm',
-  cancelText = 'Cancel',
-  variant = 'primary',
-  isLoading = false,
-}: ConfirmDialogProps) {
-  return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      title={title}
-      size="sm"
-      footer={
-        <>
-          <button
-            onClick={onClose}
-            disabled={isLoading}
-            className="px-4 py-2 text-sm font-medium text-brand-text bg-surface border border-brand-line rounded-lg hover:bg-surface-2 disabled:opacity-50"
-          >
-            {cancelText}
-          </button>
-          <button
-            onClick={onConfirm}
-            disabled={isLoading}
-            className={cn(
-              'px-4 py-2 text-sm font-medium text-white rounded-lg disabled:opacity-50',
-              variant === 'danger'
-                ? 'bg-destructive hover:bg-destructive'
-                : 'bg-brand-primary hover:bg-brand-primary-hover'
-            )}
-          >
-            {isLoading ? 'Loading...' : confirmText}
-          </button>
-        </>
-      }
-    >
-      <p className="text-brand-muted">{message}</p>
-    </Modal>
   );
 }
 

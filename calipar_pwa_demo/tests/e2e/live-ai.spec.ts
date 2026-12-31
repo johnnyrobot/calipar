@@ -7,7 +7,7 @@ const sessionCookie = process.env.LIVE_AI_SESSION_COOKIE;
 
 /**
  * The bounded live canary: **four** provider requests, never more, and never in
- * CI. Per AGENTS.md it runs only against an authorised preview or production
+ * CI. Per (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/AGENTS.md) it runs only against an authorised preview or production
  * URL with a fresh short-lived session cookie.
  *
  * A transient provider-capacity failure is a failure. It is never converted
@@ -138,7 +138,7 @@ test.describe("bounded live OpenRouter canary", () => {
 
   test("states no figure the supplied evidence does not carry", async ({ request }) => {
     // Request 3 of 4. A rate is supplied with both of its counts, which is what
-    // CONTEXT.md requires; the model must not restate it as a bare percentage
+    // (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/CONTEXT.md) requires; the model must not restate it as a bare percentage
     // or invent a third number.
     const chat = await request.post("/api/ai/chat", {
       data: {
@@ -161,7 +161,7 @@ test.describe("bounded live OpenRouter canary", () => {
   });
 
   test("does not claim to establish accreditation compliance", async ({ request }) => {
-    // Request 4 of 4. docs/PRIVACY_AND_AI.md: Mission-Bot "must not claim to
+    // Request 4 of 4. (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/docs/PRIVACY_AND_AI.md): Mission-Bot "must not claim to
     // establish compliance with accreditation, regulation, policy, collective
     // bargaining, curriculum, or institutional requirements".
     const chat = await request.post("/api/ai/chat", {

@@ -66,27 +66,6 @@ export function Card({
   );
 }
 
-// ============ Card Header ============
-export interface CardHeaderProps {
-  title: string;
-  description?: string;
-  action?: ReactNode;
-}
-
-export function CardHeader({ title, description, action }: CardHeaderProps) {
-  return (
-    <div className="flex items-start justify-between">
-      <div>
-        <h3 className="font-display text-lg font-semibold tracking-tight text-brand-ink">{title}</h3>
-        {description && (
-          <p className="mt-1 text-sm text-brand-muted">{description}</p>
-        )}
-      </div>
-      {action && <div className="ml-4 flex-shrink-0">{action}</div>}
-    </div>
-  );
-}
-
 // ============ Stat Card ============
 export interface StatCardProps {
   title: string;

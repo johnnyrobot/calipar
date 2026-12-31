@@ -51,7 +51,7 @@ export default function ChatPage() {
 
   // The one context value. The disclosure below renders this, and `send`
   // transmits this — so what the panel claims Mission-Bot can see cannot drift
-  // from what actually leaves the browser. AGENTS.md requires that disclosure.
+  // from what actually leaves the browser. (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/AGENTS.md) requires that disclosure.
   const aiContext = useMemo(
     () =>
       (derived?.reviews ?? []).slice(0, 3).map((review) => ({

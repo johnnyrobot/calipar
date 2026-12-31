@@ -1,4 +1,4 @@
-# Alembic Migrations for Luminous Backend
+# Alembic Migrations for CALIPAR Backend
 
 This directory contains database migration scripts managed by Alembic.
 
@@ -33,8 +33,8 @@ alembic history
 ## Environment Variables
 
 - `DATABASE_URL`: Database connection string (required for PostgreSQL)
-  - Example: `postgresql://user:password@localhost:5432/luminous`
-  - Default: `sqlite:///./luminous_dev.db` (for local development)
+  - Example: `postgresql://user:password@localhost:5432/calipar`
+  - Default: `sqlite:///./calipar_dev.db` (for local development)
 
 ## Notes
 

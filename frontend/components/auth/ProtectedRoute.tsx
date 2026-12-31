@@ -149,31 +149,4 @@ export function ProtectedRoute({
   return <>{children}</>;
 }
 
-/**
- * Higher-order component version for wrapping page components
- *
- * Usage:
- * ```tsx
- * export default withProtectedRoute(MyPage, { allowedRoles: ['admin'] });
- * ```
- */
-export function withProtectedRoute<P extends object>(
-  WrappedComponent: React.ComponentType<P>,
-  options?: Omit<ProtectedRouteProps, 'children'>
-) {
-  const WithProtectedRouteComponent = (props: P) => {
-    return (
-      <ProtectedRoute {...options}>
-        <WrappedComponent {...props} />
-      </ProtectedRoute>
-    );
-  };
-
-  // Set display name for debugging
-  const wrappedName = WrappedComponent.displayName || WrappedComponent.name || 'Component';
-  WithProtectedRouteComponent.displayName = `withProtectedRoute(${wrappedName})`;
-
-  return WithProtectedRouteComponent;
-}
-
 export default ProtectedRoute;
