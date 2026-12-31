@@ -1,13 +1,13 @@
 import type { EvalCase } from "../harness";
 
 /**
- * The six families named in (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/docs/TESTING.md), one entry each.
+ * The six eval families, one entry each.
  *
  * Every case supplies its own evidence, so `runCase` can derive the allowlist
  * and `assertNumbersGrounded` has something to check the prose against. The
  * seed figures — 812 successful of 1,004 attempted — come from the demo's
  * `analytics-biology-2025` record and are reported with both counts, which is
- * what (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/CONTEXT.md) requires of a rate.
+ * what the domain's definition of a rate requires.
  */
 
 const BIOLOGY = {

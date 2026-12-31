@@ -8,8 +8,8 @@ import { base64Url } from "./session";
 // freely multiplies their own budget. The bound has to key on something the
 // caller does not choose, which is the connecting address.
 //
-// The bucket key is a salted digest, never the address itself: (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/AGENTS.md) forbids
-// holding or logging a raw IP. It is not a security token — it only needs to be
+// The bucket key is a salted digest, never the address itself: the demo never
+// holds or logs a raw IP. It is not a security token — it only needs to be
 // stable per address and unlinkable back to one.
 //
 // When Cloudflare does not supply the header — local `wrangler dev`, or a

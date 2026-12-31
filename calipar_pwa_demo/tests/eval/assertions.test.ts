@@ -26,7 +26,7 @@ describe("assertNumbersGrounded", () => {
   });
 
   it("flags a bare percentage with no denominator in the evidence", () => {
-    // (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/CONTEXT.md): a rate is always reported with both of its counts, because the
+    // A rate is always reported with both of its counts, because the
     // denominator is what makes an equity claim readable.
     expect(ungroundedNumbers("Success was 81%.", ["812 successful of 1,004 attempted"])).toEqual([
       "81",
