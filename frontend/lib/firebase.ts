@@ -76,19 +76,5 @@ export const isFirebaseConfigured = (): boolean => {
   );
 };
 
-/**
- * Get Firebase configuration status for debugging
- * @returns object with configuration status (does not expose actual values)
- */
-export const getFirebaseConfigStatus = () => ({
-  hasApiKey: Boolean(firebaseConfig.apiKey),
-  hasAuthDomain: Boolean(firebaseConfig.authDomain),
-  hasProjectId: Boolean(firebaseConfig.projectId),
-  hasStorageBucket: Boolean(firebaseConfig.storageBucket),
-  hasMessagingSenderId: Boolean(firebaseConfig.messagingSenderId),
-  hasAppId: Boolean(firebaseConfig.appId),
-  isFullyConfigured: isFirebaseConfigured(),
-});
-
 export { app, auth };
 export default app;
