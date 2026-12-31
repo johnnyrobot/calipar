@@ -94,8 +94,7 @@ jobs:
       # costs more than the gate is worth.
       #
       # It remains a release gate, run locally on a quiet host (check `uptime`
-      # first) through `npm run verify:full`. (removed in e11a15f; read with git show e11a15f^:HANDOFF.md) records the measured
-      # per-audit state, and lighthouserc.cjs records the justification for each
+      # first) through `npm run verify:full`. lighthouserc.cjs records the justification for each
       # individually disabled audit. The preset and the four category budgets
       # are untouched.
 

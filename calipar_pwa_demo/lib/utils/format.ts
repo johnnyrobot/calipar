@@ -1,6 +1,6 @@
 /**
  * Presentation of derived numbers. Derivations carry counts; rounding happens
- * here and nowhere else — see (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/docs/adr/0003-rates-carry-their-counts.md).
+ * here and nowhere else.
  */
 
 const currencyFormat = new Intl.NumberFormat("en-US", {
