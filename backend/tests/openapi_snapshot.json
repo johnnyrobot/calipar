@@ -1,0 +1,5526 @@
+{
+ "components": {
+  "schemas": {
+   "ActionPlanCreate": {
+    "description": "Create action plan request.",
+    "properties": {
+     "addresses_equity_gap": {
+      "default": false,
+      "title": "Addresses Equity Gap",
+      "type": "boolean"
+     },
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "justification": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Justification"
+     },
+     "review_id": {
+      "format": "uuid",
+      "title": "Review Id",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "review_id",
+     "title",
+     "description"
+    ],
+    "title": "ActionPlanCreate",
+    "type": "object"
+   },
+   "ActionPlanResponse": {
+    "description": "Action plan response.",
+    "properties": {
+     "addresses_equity_gap": {
+      "title": "Addresses Equity Gap",
+      "type": "boolean"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "initiatives": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/InitiativeResponse"
+      },
+      "title": "Initiatives",
+      "type": "array"
+     },
+     "justification": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Justification"
+     },
+     "review_id": {
+      "format": "uuid",
+      "title": "Review Id",
+      "type": "string"
+     },
+     "status": {
+      "$ref": "#/components/schemas/ActionPlanStatus"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "review_id",
+     "title",
+     "description",
+     "status",
+     "addresses_equity_gap",
+     "justification",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "ActionPlanResponse",
+    "type": "object"
+   },
+   "ActionPlanStatus": {
+    "description": "Status of action plans.",
+    "enum": [
+     "not_started",
+     "ongoing",
+     "complete",
+     "institutionalized"
+    ],
+    "title": "ActionPlanStatus",
+    "type": "string"
+   },
+   "ActionPlanUpdate": {
+    "description": "Update action plan request.",
+    "properties": {
+     "addresses_equity_gap": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Addresses Equity Gap"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "justification": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Justification"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ActionPlanStatus"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     }
+    },
+    "title": "ActionPlanUpdate",
+    "type": "object"
+   },
+   "ActivityResponse": {
+    "description": "A single activity-feed entry derived from an audit record.",
+    "properties": {
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "entity_id": {
+      "format": "uuid",
+      "title": "Entity Id",
+      "type": "string"
+     },
+     "entity_type": {
+      "title": "Entity Type",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "type": {
+      "title": "Type",
+      "type": "string"
+     },
+     "user": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "User"
+     }
+    },
+    "required": [
+     "id",
+     "type",
+     "entity_type",
+     "entity_id",
+     "title",
+     "timestamp"
+    ],
+    "title": "ActivityResponse",
+    "type": "object"
+   },
+   "AdminUserCreate": {
+    "properties": {
+     "department_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Department Id"
+     },
+     "email": {
+      "format": "email",
+      "title": "Email",
+      "type": "string"
+     },
+     "firebase_uid": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Firebase Uid"
+     },
+     "full_name": {
+      "title": "Full Name",
+      "type": "string"
+     },
+     "is_active": {
+      "default": true,
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "role": {
+      "$ref": "#/components/schemas/UserRole",
+      "default": "faculty"
+     }
+    },
+    "required": [
+     "email",
+     "full_name"
+    ],
+    "title": "AdminUserCreate",
+    "type": "object"
+   },
+   "AdminUserResponse": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "department_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Department Id"
+     },
+     "email": {
+      "title": "Email",
+      "type": "string"
+     },
+     "full_name": {
+      "title": "Full Name",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "role": {
+      "$ref": "#/components/schemas/UserRole"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "email",
+     "full_name",
+     "role",
+     "department_id",
+     "is_active",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "AdminUserResponse",
+    "type": "object"
+   },
+   "AdminUserUpdate": {
+    "properties": {
+     "department_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Department Id"
+     },
+     "full_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Full Name"
+     },
+     "is_active": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Active"
+     },
+     "role": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/UserRole"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "title": "AdminUserUpdate",
+    "type": "object"
+   },
+   "AnalyzeRequest": {
+    "description": "Data trend analysis request.",
+    "properties": {
+     "context": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Context"
+     },
+     "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+     },
+     "focus_areas": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Focus Areas"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "AnalyzeRequest",
+    "type": "object"
+   },
+   "AnalyzeResponse": {
+    "description": "Data analysis response.",
+    "properties": {
+     "insights": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Insights",
+      "type": "array"
+     },
+     "recommendations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Recommendations",
+      "type": "array"
+     },
+     "trends": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Trends",
+      "type": "array"
+     }
+    },
+    "required": [
+     "insights",
+     "trends",
+     "recommendations"
+    ],
+    "title": "AnalyzeResponse",
+    "type": "object"
+   },
+   "AuthStatusResponse": {
+    "description": "Authentication system status.",
+    "properties": {
+     "demo_mode_enabled": {
+      "default": false,
+      "title": "Demo Mode Enabled",
+      "type": "boolean"
+     },
+     "demo_user_prefix": {
+      "default": "demo",
+      "title": "Demo User Prefix",
+      "type": "string"
+     },
+     "development_mode": {
+      "title": "Development Mode",
+      "type": "boolean"
+     },
+     "firebase_enabled": {
+      "title": "Firebase Enabled",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "firebase_enabled",
+     "development_mode"
+    ],
+    "title": "AuthStatusResponse",
+    "type": "object"
+   },
+   "CSLOData": {
+    "description": "Course SLO data.",
+    "properties": {
+     "achievement_rate": {
+      "title": "Achievement Rate",
+      "type": "number"
+     },
+     "by_outcome": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "By Outcome",
+      "type": "array"
+     },
+     "course": {
+      "title": "Course",
+      "type": "string"
+     },
+     "cslos": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Cslos",
+      "type": "array"
+     }
+    },
+    "required": [
+     "course",
+     "cslos",
+     "achievement_rate",
+     "by_outcome"
+    ],
+    "title": "CSLOData",
+    "type": "object"
+   },
+   "ChatRequest": {
+    "description": "Compliance Copilot chat request.",
+    "properties": {
+     "conversation_history": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Conversation History"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "message"
+    ],
+    "title": "ChatRequest",
+    "type": "object"
+   },
+   "ChatResponse": {
+    "description": "Chat response with citations.",
+    "properties": {
+     "citations": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Citations",
+      "type": "array"
+     },
+     "rag_enabled": {
+      "default": false,
+      "title": "Rag Enabled",
+      "type": "boolean"
+     },
+     "response": {
+      "title": "Response",
+      "type": "string"
+     }
+    },
+    "required": [
+     "response",
+     "citations"
+    ],
+    "title": "ChatResponse",
+    "type": "object"
+   },
+   "CourseInfo": {
+    "description": "Course information response model.",
+    "properties": {
+     "course_id": {
+      "title": "Course Id",
+      "type": "string"
+     },
+     "discipline": {
+      "title": "Discipline",
+      "type": "string"
+     },
+     "ge_area": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ge Area"
+     },
+     "ge_pattern": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ge Pattern"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "is_csu_transferable": {
+      "title": "Is Csu Transferable",
+      "type": "boolean"
+     },
+     "is_ge_approved": {
+      "title": "Is Ge Approved",
+      "type": "boolean"
+     },
+     "is_uc_transferable": {
+      "title": "Is Uc Transferable",
+      "type": "boolean"
+     },
+     "max_units": {
+      "title": "Max Units",
+      "type": "number"
+     },
+     "min_units": {
+      "title": "Min Units",
+      "type": "number"
+     },
+     "number": {
+      "title": "Number",
+      "type": "string"
+     },
+     "subject": {
+      "title": "Subject",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "course_id",
+     "subject",
+     "number",
+     "title",
+     "discipline",
+     "min_units",
+     "max_units",
+     "ge_pattern",
+     "ge_area",
+     "is_ge_approved",
+     "is_csu_transferable",
+     "is_uc_transferable",
+     "is_active"
+    ],
+    "title": "CourseInfo",
+    "type": "object"
+   },
+   "CourseListResponse": {
+    "description": "List of courses response.",
+    "properties": {
+     "courses": {
+      "items": {
+       "$ref": "#/components/schemas/CourseInfo"
+      },
+      "title": "Courses",
+      "type": "array"
+     },
+     "page": {
+      "title": "Page",
+      "type": "integer"
+     },
+     "page_size": {
+      "title": "Page Size",
+      "type": "integer"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "courses",
+     "total",
+     "page",
+     "page_size"
+    ],
+    "title": "CourseListResponse",
+    "type": "object"
+   },
+   "DisciplineInfo": {
+    "description": "Discipline summary information.",
+    "properties": {
+     "course_count": {
+      "title": "Course Count",
+      "type": "integer"
+     },
+     "discipline": {
+      "title": "Discipline",
+      "type": "string"
+     }
+    },
+    "required": [
+     "discipline",
+     "course_count"
+    ],
+    "title": "DisciplineInfo",
+    "type": "object"
+   },
+   "EnrollmentComparison": {
+    "description": "Year-over-year comparison.",
+    "properties": {
+     "changes": {
+      "additionalProperties": true,
+      "title": "Changes",
+      "type": "object"
+     },
+     "term1": {
+      "$ref": "#/components/schemas/EnrollmentData"
+     },
+     "term2": {
+      "$ref": "#/components/schemas/EnrollmentData"
+     }
+    },
+    "required": [
+     "term1",
+     "term2",
+     "changes"
+    ],
+    "title": "EnrollmentComparison",
+    "type": "object"
+   },
+   "EnrollmentData": {
+    "description": "Enrollment data response.",
+    "properties": {
+     "by_mode": {
+      "additionalProperties": true,
+      "title": "By Mode",
+      "type": "object"
+     },
+     "by_term_length": {
+      "additionalProperties": true,
+      "title": "By Term Length",
+      "type": "object"
+     },
+     "fill_rate": {
+      "title": "Fill Rate",
+      "type": "number"
+     },
+     "sections": {
+      "title": "Sections",
+      "type": "integer"
+     },
+     "term": {
+      "title": "Term",
+      "type": "string"
+     },
+     "total_enrollment": {
+      "title": "Total Enrollment",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "term",
+     "total_enrollment",
+     "sections",
+     "fill_rate",
+     "by_mode",
+     "by_term_length"
+    ],
+    "title": "EnrollmentData",
+    "type": "object"
+   },
+   "EquityCheckRequest": {
+    "description": "Equity lens analysis request.",
+    "properties": {
+     "program_data": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Program Data"
+     },
+     "review_id": {
+      "format": "uuid",
+      "title": "Review Id",
+      "type": "string"
+     },
+     "section_content": {
+      "additionalProperties": true,
+      "title": "Section Content",
+      "type": "object"
+     }
+    },
+    "required": [
+     "review_id",
+     "section_content"
+    ],
+    "title": "EquityCheckRequest",
+    "type": "object"
+   },
+   "EquityCheckResponse": {
+    "description": "Equity analysis response.",
+    "properties": {
+     "accjc_references": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Accjc References",
+      "type": "array"
+     },
+     "gaps_detected": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Gaps Detected",
+      "type": "array"
+     },
+     "ismp_alignments": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Ismp Alignments",
+      "type": "array"
+     },
+     "suggestions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Suggestions",
+      "type": "array"
+     }
+    },
+    "required": [
+     "gaps_detected",
+     "suggestions",
+     "ismp_alignments",
+     "accjc_references"
+    ],
+    "title": "EquityCheckResponse",
+    "type": "object"
+   },
+   "ExpandRequest": {
+    "description": "Bullet to narrative expansion request.",
+    "properties": {
+     "bullets": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Bullets",
+      "type": "array"
+     },
+     "context": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Context"
+     },
+     "tone": {
+      "default": "academic",
+      "title": "Tone",
+      "type": "string"
+     }
+    },
+    "required": [
+     "bullets"
+    ],
+    "title": "ExpandRequest",
+    "type": "object"
+   },
+   "ExpandResponse": {
+    "description": "Expanded narrative response.",
+    "properties": {
+     "narrative": {
+      "title": "Narrative",
+      "type": "string"
+     },
+     "word_count": {
+      "title": "Word Count",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "narrative",
+     "word_count"
+    ],
+    "title": "ExpandResponse",
+    "type": "object"
+   },
+   "FundingUpdate": {
+    "description": "Update funding status.",
+    "properties": {
+     "funded_amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Funded Amount"
+     },
+     "is_funded": {
+      "title": "Is Funded",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "is_funded"
+    ],
+    "title": "FundingUpdate",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "InitiativeResponse": {
+    "description": "Strategic initiative response.",
+    "properties": {
+     "baseline_value": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Baseline Value"
+     },
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "goal_number": {
+      "title": "Goal Number",
+      "type": "integer"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "performance_measure": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Performance Measure"
+     },
+     "target_value": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Target Value"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "goal_number",
+     "code",
+     "title",
+     "description",
+     "performance_measure",
+     "baseline_value",
+     "target_value"
+    ],
+    "title": "InitiativeResponse",
+    "type": "object"
+   },
+   "LoginRequest": {
+    "description": "Firebase token verification request.",
+    "properties": {
+     "id_token": {
+      "title": "Id Token",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id_token"
+    ],
+    "title": "LoginRequest",
+    "type": "object"
+   },
+   "LoginResponse": {
+    "description": "Login response with user profile.",
+    "properties": {
+     "department_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Department Id"
+     },
+     "email": {
+      "title": "Email",
+      "type": "string"
+     },
+     "full_name": {
+      "title": "Full Name",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_demo_user": {
+      "default": false,
+      "title": "Is Demo User",
+      "type": "boolean"
+     },
+     "role": {
+      "$ref": "#/components/schemas/UserRole"
+     }
+    },
+    "required": [
+     "id",
+     "email",
+     "full_name",
+     "role"
+    ],
+    "title": "LoginResponse",
+    "type": "object"
+   },
+   "MappingRequest": {
+    "description": "Map action plan to initiative.",
+    "properties": {
+     "initiative_id": {
+      "format": "uuid",
+      "title": "Initiative Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "initiative_id"
+    ],
+    "title": "MappingRequest",
+    "type": "object"
+   },
+   "PriorityUpdate": {
+    "description": "Update resource priority.",
+    "properties": {
+     "priority": {
+      "title": "Priority",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "priority"
+    ],
+    "title": "PriorityUpdate",
+    "type": "object"
+   },
+   "ResourceCreate": {
+    "description": "Create resource request.",
+    "properties": {
+     "action_plan_id": {
+      "format": "uuid",
+      "title": "Action Plan Id",
+      "type": "string"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+        "type": "string"
+       }
+      ],
+      "title": "Amount"
+     },
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "justification": {
+      "title": "Justification",
+      "type": "string"
+     },
+     "object_code": {
+      "title": "Object Code",
+      "type": "string"
+     },
+     "priority": {
+      "default": 1,
+      "title": "Priority",
+      "type": "integer"
+     },
+     "tco_notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tco Notes"
+     }
+    },
+    "required": [
+     "action_plan_id",
+     "object_code",
+     "description",
+     "amount",
+     "justification"
+    ],
+    "title": "ResourceCreate",
+    "type": "object"
+   },
+   "ResourceResponse": {
+    "description": "Resource request response.",
+    "properties": {
+     "action_plan_id": {
+      "format": "uuid",
+      "title": "Action Plan Id",
+      "type": "string"
+     },
+     "amount": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Amount",
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "funded_amount": {
+      "anyOf": [
+       {
+        "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Funded Amount"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_funded": {
+      "title": "Is Funded",
+      "type": "boolean"
+     },
+     "justification": {
+      "title": "Justification",
+      "type": "string"
+     },
+     "object_code": {
+      "title": "Object Code",
+      "type": "string"
+     },
+     "priority": {
+      "title": "Priority",
+      "type": "integer"
+     },
+     "tco_notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tco Notes"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "action_plan_id",
+     "object_code",
+     "description",
+     "amount",
+     "justification",
+     "tco_notes",
+     "priority",
+     "is_funded",
+     "funded_amount",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "ResourceResponse",
+    "type": "object"
+   },
+   "ResourceSummary": {
+    "description": "Budget committee summary view.",
+    "properties": {
+     "by_object_code": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "By Object Code",
+      "type": "array"
+     },
+     "by_priority": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "By Priority",
+      "type": "array"
+     },
+     "total_funded": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Total Funded",
+      "type": "string"
+     },
+     "total_requested": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Total Requested",
+      "type": "string"
+     }
+    },
+    "required": [
+     "total_requested",
+     "total_funded",
+     "by_object_code",
+     "by_priority"
+    ],
+    "title": "ResourceSummary",
+    "type": "object"
+   },
+   "ResourceUpdate": {
+    "description": "Update resource request.",
+    "properties": {
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amount"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "justification": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Justification"
+     },
+     "object_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Object Code"
+     },
+     "tco_notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tco Notes"
+     }
+    },
+    "title": "ResourceUpdate",
+    "type": "object"
+   },
+   "ReviewCreate": {
+    "description": "Create program review request.",
+    "properties": {
+     "cycle_year": {
+      "title": "Cycle Year",
+      "type": "string"
+     },
+     "org_id": {
+      "format": "uuid",
+      "title": "Org Id",
+      "type": "string"
+     },
+     "review_type": {
+      "$ref": "#/components/schemas/ReviewType",
+      "default": "annual"
+     }
+    },
+    "required": [
+     "org_id",
+     "cycle_year"
+    ],
+    "title": "ReviewCreate",
+    "type": "object"
+   },
+   "ReviewResponse": {
+    "description": "Program review response.",
+    "properties": {
+     "author_id": {
+      "format": "uuid",
+      "title": "Author Id",
+      "type": "string"
+     },
+     "author_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Author Name"
+     },
+     "content": {
+      "additionalProperties": true,
+      "title": "Content",
+      "type": "object"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "cycle_year": {
+      "title": "Cycle Year",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "org_id": {
+      "format": "uuid",
+      "title": "Org Id",
+      "type": "string"
+     },
+     "org_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Org Name"
+     },
+     "review_type": {
+      "$ref": "#/components/schemas/ReviewType"
+     },
+     "status": {
+      "$ref": "#/components/schemas/ReviewStatus"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "org_id",
+     "author_id",
+     "cycle_year",
+     "review_type",
+     "status",
+     "content",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "ReviewResponse",
+    "type": "object"
+   },
+   "ReviewStatus": {
+    "description": "Program review workflow statuses.",
+    "enum": [
+     "draft",
+     "in_review",
+     "validated",
+     "approved"
+    ],
+    "title": "ReviewStatus",
+    "type": "string"
+   },
+   "ReviewType": {
+    "description": "Types of program reviews.",
+    "enum": [
+     "comprehensive",
+     "annual"
+    ],
+    "title": "ReviewType",
+    "type": "string"
+   },
+   "ReviewUpdate": {
+    "description": "Update program review request.\n\n`status` is intentionally NOT settable here \u2014 review state transitions flow\nonly through the role-gated submit / validate / approve endpoints, so a\ngeneric PATCH can't be used to bypass the approval workflow.",
+    "properties": {
+     "content": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Content"
+     }
+    },
+    "title": "ReviewUpdate",
+    "type": "object"
+   },
+   "SectionResponse": {
+    "description": "Section response.",
+    "properties": {
+     "ai_drafts": {
+      "additionalProperties": true,
+      "title": "Ai Drafts",
+      "type": "object"
+     },
+     "content": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Content"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "review_id": {
+      "format": "uuid",
+      "title": "Review Id",
+      "type": "string"
+     },
+     "section_key": {
+      "title": "Section Key",
+      "type": "string"
+     },
+     "status": {
+      "$ref": "#/components/schemas/SectionStatus"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "review_id",
+     "section_key",
+     "status",
+     "content",
+     "ai_drafts",
+     "updated_at"
+    ],
+    "title": "SectionResponse",
+    "type": "object"
+   },
+   "SectionStatus": {
+    "description": "Section completion status.",
+    "enum": [
+     "not_started",
+     "in_progress",
+     "completed"
+    ],
+    "title": "SectionStatus",
+    "type": "string"
+   },
+   "SectionUpdate": {
+    "description": "Update section request.",
+    "properties": {
+     "ai_drafts": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ai Drafts"
+     },
+     "content": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Content"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SectionStatus"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "title": "SectionUpdate",
+    "type": "object"
+   },
+   "SocraticRequest": {
+    "description": "Socratic questioning request.",
+    "properties": {
+     "current_content": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Current Content"
+     },
+     "data_context": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Data Context"
+     },
+     "section_key": {
+      "title": "Section Key",
+      "type": "string"
+     }
+    },
+    "required": [
+     "section_key"
+    ],
+    "title": "SocraticRequest",
+    "type": "object"
+   },
+   "SocraticResponse": {
+    "description": "Socratic questioning response.",
+    "properties": {
+     "follow_up_prompts": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Follow Up Prompts",
+      "type": "array"
+     },
+     "question": {
+      "title": "Question",
+      "type": "string"
+     },
+     "suggested_data_exploration": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Suggested Data Exploration"
+     }
+    },
+    "required": [
+     "question",
+     "follow_up_prompts"
+    ],
+    "title": "SocraticResponse",
+    "type": "object"
+   },
+   "SuccessData": {
+    "description": "Success and retention data.",
+    "properties": {
+     "by_demographics": {
+      "additionalProperties": true,
+      "title": "By Demographics",
+      "type": "object"
+     },
+     "discipline": {
+      "title": "Discipline",
+      "type": "string"
+     },
+     "retention_rate": {
+      "title": "Retention Rate",
+      "type": "number"
+     },
+     "success_rate": {
+      "title": "Success Rate",
+      "type": "number"
+     }
+    },
+    "required": [
+     "discipline",
+     "success_rate",
+     "retention_rate",
+     "by_demographics"
+    ],
+    "title": "SuccessData",
+    "type": "object"
+   },
+   "TermInfo": {
+    "description": "Term information.",
+    "properties": {
+     "snapshot_date": {
+      "title": "Snapshot Date",
+      "type": "string"
+     },
+     "term": {
+      "title": "Term",
+      "type": "string"
+     }
+    },
+    "required": [
+     "term",
+     "snapshot_date"
+    ],
+    "title": "TermInfo",
+    "type": "object"
+   },
+   "UserCreate": {
+    "description": "User creation for seeding.",
+    "properties": {
+     "department_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Department Id"
+     },
+     "email": {
+      "format": "email",
+      "title": "Email",
+      "type": "string"
+     },
+     "firebase_uid": {
+      "title": "Firebase Uid",
+      "type": "string"
+     },
+     "full_name": {
+      "title": "Full Name",
+      "type": "string"
+     },
+     "role": {
+      "$ref": "#/components/schemas/UserRole",
+      "default": "faculty"
+     }
+    },
+    "required": [
+     "firebase_uid",
+     "email",
+     "full_name"
+    ],
+    "title": "UserCreate",
+    "type": "object"
+   },
+   "UserRole": {
+    "description": "User roles in the system.",
+    "enum": [
+     "faculty",
+     "chair",
+     "dean",
+     "admin",
+     "proc"
+    ],
+    "title": "UserRole",
+    "type": "string"
+   },
+   "ValidationCreate": {
+    "description": "PROC validation request.",
+    "properties": {
+     "comments": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Comments"
+     },
+     "rubric_scores": {
+      "additionalProperties": true,
+      "title": "Rubric Scores",
+      "type": "object"
+     }
+    },
+    "required": [
+     "rubric_scores"
+    ],
+    "title": "ValidationCreate",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   },
+   "ValidationResponse": {
+    "description": "Validation score response.",
+    "properties": {
+     "comments": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Comments"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "review_id": {
+      "format": "uuid",
+      "title": "Review Id",
+      "type": "string"
+     },
+     "rubric_scores": {
+      "additionalProperties": true,
+      "title": "Rubric Scores",
+      "type": "object"
+     },
+     "validator_id": {
+      "format": "uuid",
+      "title": "Validator Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "review_id",
+     "validator_id",
+     "rubric_scores",
+     "comments",
+     "created_at"
+    ],
+    "title": "ValidationResponse",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "description": "AI-Enhanced Program Review and Integrated Planning Platform for Educational Institutions",
+  "title": "CALIPAR API",
+  "version": "1.0.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/": {
+   "get": {
+    "description": "Root endpoint.",
+    "operationId": "root__get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Root"
+   }
+  },
+  "/api/action-plans": {
+   "get": {
+    "description": "List action plans (optionally for a single review), each with its mapped initiatives.",
+    "operationId": "list_action_plans_api_action_plans_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "review_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Review Id"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ActionPlanResponse"
+         },
+         "title": "Response List Action Plans Api Action Plans Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Action Plans",
+    "tags": [
+     "Planning"
+    ]
+   },
+   "post": {
+    "description": "Create a new action plan.",
+    "operationId": "create_action_plan_api_action_plans_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ActionPlanCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ActionPlanResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Action Plan",
+    "tags": [
+     "Planning"
+    ]
+   }
+  },
+  "/api/action-plans/{plan_id}": {
+   "get": {
+    "description": "Get an action plan with its mapped initiatives.",
+    "operationId": "get_action_plan_api_action_plans__plan_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "plan_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Plan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ActionPlanResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Action Plan",
+    "tags": [
+     "Planning"
+    ]
+   },
+   "patch": {
+    "description": "Update an action plan.",
+    "operationId": "update_action_plan_api_action_plans__plan_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "plan_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Plan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ActionPlanUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ActionPlanResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Action Plan",
+    "tags": [
+     "Planning"
+    ]
+   }
+  },
+  "/api/action-plans/{plan_id}/map-initiative": {
+   "post": {
+    "description": "Map an action plan to a strategic initiative (The Golden Thread).",
+    "operationId": "map_initiative_api_action_plans__plan_id__map_initiative_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "plan_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Plan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MappingRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ActionPlanResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Map Initiative",
+    "tags": [
+     "Planning"
+    ]
+   }
+  },
+  "/api/action-plans/{plan_id}/map-initiative/{initiative_id}": {
+   "delete": {
+    "description": "Remove a strategic-initiative mapping from an action plan.",
+    "operationId": "unmap_initiative_api_action_plans__plan_id__map_initiative__initiative_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "plan_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Plan Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "initiative_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Initiative Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ActionPlanResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Unmap Initiative",
+    "tags": [
+     "Planning"
+    ]
+   }
+  },
+  "/api/activity": {
+   "get": {
+    "description": "Return the most recent activity, newest first.\n\nOptionally filter by entity_type (e.g. \"program_review\", \"resource_request\").",
+    "operationId": "list_activity_api_activity_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 20,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "entity_type",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Entity Type"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ActivityResponse"
+         },
+         "title": "Response List Activity Api Activity Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Activity",
+    "tags": [
+     "Activity"
+    ]
+   }
+  },
+  "/api/admin/users": {
+   "get": {
+    "description": "List all users, optionally filtered by role, active status, or department.",
+    "operationId": "list_users_api_admin_users_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "role",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/UserRole"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Role"
+      }
+     },
+     {
+      "in": "query",
+      "name": "is_active",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Is Active"
+      }
+     },
+     {
+      "in": "query",
+      "name": "department_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Department Id"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/AdminUserResponse"
+         },
+         "title": "Response List Users Api Admin Users Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Users",
+    "tags": [
+     "Admin"
+    ]
+   },
+   "post": {
+    "description": "Create a new user.",
+    "operationId": "create_user_api_admin_users_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdminUserCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdminUserResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create User",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/admin/users/{user_id}": {
+   "delete": {
+    "description": "Delete a user. An admin cannot delete their own account.",
+    "operationId": "delete_user_api_admin_users__user_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "User Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete User",
+    "tags": [
+     "Admin"
+    ]
+   },
+   "patch": {
+    "description": "Update a user's profile, role, department, or active status.",
+    "operationId": "update_user_api_admin_users__user_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "User Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdminUserUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdminUserResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update User",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/ai/analyze": {
+   "post": {
+    "description": "Analyze data trends using Gemini.\nReturns insights, trends, and recommendations.",
+    "operationId": "analyze_trends_api_ai_analyze_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AnalyzeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalyzeResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Analyze Trends",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/ai/cache/cleanup": {
+   "post": {
+    "description": "Admin-only: Clean up expired cache entries.\n\nThis is also done automatically, but can be triggered manually.",
+    "operationId": "cleanup_cache_api_ai_cache_cleanup_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cleanup Cache",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/ai/cache/clear": {
+   "delete": {
+    "description": "Admin-only: Clear the AI response cache.\n\nCan clear all entries or entries for a specific endpoint.",
+    "operationId": "clear_cache_api_ai_cache_clear_delete",
+    "parameters": [
+     {
+      "description": "Specific endpoint to clear (or all if not specified)",
+      "in": "query",
+      "name": "endpoint",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Specific endpoint to clear (or all if not specified)",
+       "title": "Endpoint"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Clear Cache",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/ai/cache/reset-stats": {
+   "post": {
+    "description": "Admin-only: Reset cache statistics counters.\n\nDoes not clear cached entries, only resets hit/miss counters.",
+    "operationId": "reset_cache_stats_api_ai_cache_reset_stats_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Reset Cache Stats",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/ai/cache/stats": {
+   "get": {
+    "description": "Get AI response cache statistics.\n\nAvailable to all authenticated users to view cache performance.",
+    "operationId": "get_cache_stats_api_ai_cache_stats_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Cache Stats",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/ai/chat": {
+   "post": {
+    "description": "Compliance Copilot (Mission-Bot) RAG chat.\nRetrieves information from ACCJC standards and ISMP documents.",
+    "operationId": "compliance_chat_api_ai_chat_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChatRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChatResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Compliance Chat",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/ai/chat/stream": {
+   "post": {
+    "description": "Streaming version of Compliance Copilot chat.\n\nReturns Server-Sent Events (SSE) stream of text chunks\nfor real-time display in the frontend.\n\nUsage:\n    const eventSource = new EventSource('/api/ai/chat/stream', {\n        method: 'POST',\n        body: JSON.stringify({ message: 'your question' })\n    });\n    eventSource.onmessage = (event) => {\n        // Append event.data to response display\n    };",
+    "operationId": "compliance_chat_stream_api_ai_chat_stream_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChatRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Compliance Chat Stream",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/ai/equity-check": {
+   "post": {
+    "description": "Run equity lens analysis on review content.\nIdentifies gaps and suggests ISMP Goal 3 alignments.",
+    "operationId": "equity_check_api_ai_equity_check_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EquityCheckRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EquityCheckResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Equity Check",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/ai/expand": {
+   "post": {
+    "description": "Expand bullet points into formal academic narrative.",
+    "operationId": "expand_narrative_api_ai_expand_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExpandRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExpandResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Expand Narrative",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/ai/socratic": {
+   "post": {
+    "description": "Socratic questioning mode for guided reflection.",
+    "operationId": "socratic_guidance_api_ai_socratic_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SocraticRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SocraticResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Socratic Guidance",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/ai/status": {
+   "get": {
+    "description": "Check AI service availability.\nReturns whether Gemini API is configured and available.",
+    "operationId": "ai_status_api_ai_status_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ai Status",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/ai/usage/admin/summary": {
+   "get": {
+    "description": "Admin-only endpoint for overall AI usage summary.\n\nReturns aggregate statistics across all users.",
+    "operationId": "get_admin_usage_summary_api_ai_usage_admin_summary_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Admin Usage Summary",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/ai/usage/quota": {
+   "get": {
+    "description": "Get the current user's remaining AI request quota.",
+    "operationId": "get_my_quota_api_ai_usage_quota_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get My Quota",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/ai/usage/stats": {
+   "get": {
+    "description": "Get AI usage statistics.\n\n- Regular users can only see their own stats\n- Admins can see all users or filter by user_id",
+    "operationId": "get_usage_stats_api_ai_usage_stats_get",
+    "parameters": [
+     {
+      "description": "Filter by user ID (admin only)",
+      "in": "query",
+      "name": "user_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Filter by user ID (admin only)",
+       "title": "User Id"
+      }
+     },
+     {
+      "description": "Start date filter",
+      "in": "query",
+      "name": "start_date",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date-time",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Start date filter",
+       "title": "Start Date"
+      }
+     },
+     {
+      "description": "End date filter",
+      "in": "query",
+      "name": "end_date",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date-time",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "End date filter",
+       "title": "End Date"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Usage Stats",
+    "tags": [
+     "AI Services"
+    ]
+   }
+  },
+  "/api/auth/demo-accounts": {
+   "get": {
+    "description": "Get list of available demo user accounts.\n\nReturns the predefined demo user accounts that can be used for\ntesting and demonstrations.",
+    "operationId": "get_demo_accounts_api_auth_demo_accounts_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Demo Accounts",
+    "tags": [
+     "Authentication"
+    ]
+   }
+  },
+  "/api/auth/demo-status": {
+   "get": {
+    "description": "Get detailed demo mode status including reset schedule.\n\nReturns information about demo mode configuration and when the next\ndata reset will occur.",
+    "operationId": "get_demo_mode_status_api_auth_demo_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Demo Mode Status",
+    "tags": [
+     "Authentication"
+    ]
+   }
+  },
+  "/api/auth/login": {
+   "post": {
+    "description": "Verify Firebase token and return user profile.\n\nWhen Firebase is available:\n- Verifies the ID token with Firebase Admin SDK\n- Looks up user by verified Firebase UID\n\nIn development mode:\n- Accepts firebase_uid directly (no verification)",
+    "operationId": "login_api_auth_login_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LoginResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Login",
+    "tags": [
+     "Authentication"
+    ]
+   }
+  },
+  "/api/auth/me": {
+   "get": {
+    "description": "Get current user profile.",
+    "operationId": "get_me_api_auth_me_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LoginResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Me",
+    "tags": [
+     "Authentication"
+    ]
+   }
+  },
+  "/api/auth/seed": {
+   "post": {
+    "description": "Seed a user for development only.\n\nThis endpoint creates a user with a caller-chosen role and is unauthenticated\nby design (it bootstraps dev/demo accounts). It is therefore HARD-DISABLED in\nproduction \u2014 otherwise anyone could create an admin account and take over.",
+    "operationId": "seed_user_api_auth_seed_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UserCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LoginResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Seed User",
+    "tags": [
+     "Authentication"
+    ]
+   }
+  },
+  "/api/auth/status": {
+   "get": {
+    "description": "Get authentication system status.\n\nReturns whether Firebase is configured, if development mode is active,\nand demo mode settings. Useful for frontend to determine login behavior.",
+    "operationId": "get_auth_status_api_auth_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AuthStatusResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Auth Status",
+    "tags": [
+     "Authentication"
+    ]
+   }
+  },
+  "/api/data/courses": {
+   "get": {
+    "description": "List courses with optional filtering and pagination.",
+    "operationId": "list_courses_api_data_courses_get",
+    "parameters": [
+     {
+      "description": "Filter by discipline",
+      "in": "query",
+      "name": "discipline",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Filter by discipline",
+       "title": "Discipline"
+      }
+     },
+     {
+      "description": "Filter by subject code",
+      "in": "query",
+      "name": "subject",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Filter by subject code",
+       "title": "Subject"
+      }
+     },
+     {
+      "description": "Filter by GE approval status",
+      "in": "query",
+      "name": "ge_approved",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Filter by GE approval status",
+       "title": "Ge Approved"
+      }
+     },
+     {
+      "description": "Search course title or ID",
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Search course title or ID",
+       "title": "Search"
+      }
+     },
+     {
+      "description": "Page number",
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "description": "Page number",
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Items per page",
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "description": "Items per page",
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CourseListResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Courses",
+    "tags": [
+     "Data"
+    ]
+   }
+  },
+  "/api/data/courses/{course_id}": {
+   "get": {
+    "description": "Get a single course by its course_id (e.g., 'MATH 101').",
+    "operationId": "get_course_api_data_courses__course_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "course_id",
+      "required": true,
+      "schema": {
+       "title": "Course Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CourseInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Course",
+    "tags": [
+     "Data"
+    ]
+   }
+  },
+  "/api/data/cslo": {
+   "get": {
+    "description": "Get CSLO assessment data for a course.",
+    "operationId": "get_cslo_data_api_data_cslo_get",
+    "parameters": [
+     {
+      "description": "Course code, e.g., 'MATH 125'",
+      "in": "query",
+      "name": "course",
+      "required": true,
+      "schema": {
+       "description": "Course code, e.g., 'MATH 125'",
+       "title": "Course",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CSLOData"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Cslo Data",
+    "tags": [
+     "Data"
+    ]
+   }
+  },
+  "/api/data/disciplines": {
+   "get": {
+    "description": "Get list of all disciplines with course counts.",
+    "operationId": "list_disciplines_api_data_disciplines_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/DisciplineInfo"
+         },
+         "title": "Response List Disciplines Api Data Disciplines Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Disciplines",
+    "tags": [
+     "Data"
+    ]
+   }
+  },
+  "/api/data/enrollment": {
+   "get": {
+    "description": "Get enrollment data for a specific term.",
+    "operationId": "get_enrollment_api_data_enrollment_get",
+    "parameters": [
+     {
+      "description": "Term, e.g., 'Fall 2024'",
+      "in": "query",
+      "name": "term",
+      "required": true,
+      "schema": {
+       "description": "Term, e.g., 'Fall 2024'",
+       "title": "Term",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EnrollmentData"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Enrollment",
+    "tags": [
+     "Data"
+    ]
+   }
+  },
+  "/api/data/enrollment/compare": {
+   "get": {
+    "description": "Compare enrollment between two terms.",
+    "operationId": "compare_enrollment_api_data_enrollment_compare_get",
+    "parameters": [
+     {
+      "description": "First term for comparison",
+      "in": "query",
+      "name": "term1",
+      "required": true,
+      "schema": {
+       "description": "First term for comparison",
+       "title": "Term1",
+       "type": "string"
+      }
+     },
+     {
+      "description": "Second term for comparison",
+      "in": "query",
+      "name": "term2",
+      "required": true,
+      "schema": {
+       "description": "Second term for comparison",
+       "title": "Term2",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EnrollmentComparison"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Compare Enrollment",
+    "tags": [
+     "Data"
+    ]
+   }
+  },
+  "/api/data/subjects": {
+   "get": {
+    "description": "Get list of all unique course subject codes.",
+    "operationId": "list_subjects_api_data_subjects_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Response List Subjects Api Data Subjects Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Subjects",
+    "tags": [
+     "Data"
+    ]
+   }
+  },
+  "/api/data/success": {
+   "get": {
+    "description": "Get success and retention data by discipline.",
+    "operationId": "get_success_data_api_data_success_get",
+    "parameters": [
+     {
+      "description": "Discipline code",
+      "in": "query",
+      "name": "discipline",
+      "required": true,
+      "schema": {
+       "description": "Discipline code",
+       "title": "Discipline",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "term",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Term"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SuccessData"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Success Data",
+    "tags": [
+     "Data"
+    ]
+   }
+  },
+  "/api/data/terms": {
+   "get": {
+    "description": "Get list of available terms with enrollment data.",
+    "operationId": "get_available_terms_api_data_terms_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/TermInfo"
+         },
+         "title": "Response Get Available Terms Api Data Terms Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Available Terms",
+    "tags": [
+     "Data"
+    ]
+   }
+  },
+  "/api/health": {
+   "get": {
+    "description": "Health check \u2014 confirms the API is up and the database is reachable.\n\nReturns 503 (and ``status: unhealthy``) if the DB can't be reached, so\ncontainer orchestrators / load balancers stop routing to a broken instance.",
+    "operationId": "health_check_api_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health Check"
+   }
+  },
+  "/api/initiatives": {
+   "get": {
+    "description": "List all strategic initiatives (ISMP goals and objectives).",
+    "operationId": "list_initiatives_api_initiatives_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "goal_number",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Goal Number"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/InitiativeResponse"
+         },
+         "title": "Response List Initiatives Api Initiatives Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Initiatives",
+    "tags": [
+     "Planning"
+    ]
+   }
+  },
+  "/api/resources": {
+   "get": {
+    "description": "List resource requests.",
+    "operationId": "list_resources_api_resources_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "action_plan_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Action Plan Id"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ResourceResponse"
+         },
+         "title": "Response List Resources Api Resources Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Resources",
+    "tags": [
+     "Resources"
+    ]
+   },
+   "post": {
+    "description": "Create a new resource request.\nMust be linked to an action plan (The Golden Thread).",
+    "operationId": "create_resource_api_resources_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResourceCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResourceResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Resource",
+    "tags": [
+     "Resources"
+    ]
+   }
+  },
+  "/api/resources/summary": {
+   "get": {
+    "description": "Get budget committee summary view of all resource requests (CHAIR+/PROC/ADMIN).",
+    "operationId": "get_resource_summary_api_resources_summary_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResourceSummary"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Resource Summary",
+    "tags": [
+     "Resources"
+    ]
+   }
+  },
+  "/api/resources/{resource_id}": {
+   "patch": {
+    "description": "Update a resource request.",
+    "operationId": "update_resource_api_resources__resource_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "resource_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Resource Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResourceUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResourceResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Resource",
+    "tags": [
+     "Resources"
+    ]
+   }
+  },
+  "/api/resources/{resource_id}/fund": {
+   "patch": {
+    "description": "Mark a resource as funded \u2014 budget authority only (PROC/ADMIN).",
+    "operationId": "update_funding_api_resources__resource_id__fund_patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "resource_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Resource Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FundingUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResourceResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Funding",
+    "tags": [
+     "Resources"
+    ]
+   }
+  },
+  "/api/resources/{resource_id}/priority": {
+   "patch": {
+    "description": "Update resource priority (for drag-and-drop reordering).",
+    "operationId": "update_priority_api_resources__resource_id__priority_patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "resource_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Resource Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PriorityUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResourceResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Priority",
+    "tags": [
+     "Resources"
+    ]
+   }
+  },
+  "/api/reviews": {
+   "get": {
+    "description": "List program reviews, optionally filtered by organization and/or status.\n\n`status=in_review` backs the PROC validation queue.",
+    "operationId": "list_reviews_api_reviews_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "org_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Org Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/ReviewStatus"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ReviewResponse"
+         },
+         "title": "Response List Reviews Api Reviews Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Reviews",
+    "tags": [
+     "Program Reviews"
+    ]
+   },
+   "post": {
+    "description": "Create a new program review.",
+    "operationId": "create_review_api_reviews_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReviewCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReviewResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Review",
+    "tags": [
+     "Program Reviews"
+    ]
+   }
+  },
+  "/api/reviews/{review_id}": {
+   "get": {
+    "description": "Get a specific program review.",
+    "operationId": "get_review_api_reviews__review_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "review_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Review Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReviewResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Review",
+    "tags": [
+     "Program Reviews"
+    ]
+   },
+   "patch": {
+    "description": "Update a program review.",
+    "operationId": "update_review_api_reviews__review_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "review_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Review Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReviewUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReviewResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Review",
+    "tags": [
+     "Program Reviews"
+    ]
+   }
+  },
+  "/api/reviews/{review_id}/approve": {
+   "post": {
+    "description": "Final approval of a validated review.\nOnly Admin can approve.",
+    "operationId": "approve_review_api_reviews__review_id__approve_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "review_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Review Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Approve Review Api Reviews  Review Id  Approve Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Approve Review",
+    "tags": [
+     "Validation"
+    ]
+   }
+  },
+  "/api/reviews/{review_id}/sections": {
+   "get": {
+    "description": "List all sections for a program review.",
+    "operationId": "list_sections_api_reviews__review_id__sections_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "review_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Review Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SectionResponse"
+         },
+         "title": "Response List Sections Api Reviews  Review Id  Sections Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Sections",
+    "tags": [
+     "Program Reviews"
+    ]
+   }
+  },
+  "/api/reviews/{review_id}/sections/{section_key}": {
+   "patch": {
+    "description": "Update or create a review section.",
+    "operationId": "update_section_api_reviews__review_id__sections__section_key__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "review_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Review Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "section_key",
+      "required": true,
+      "schema": {
+       "title": "Section Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SectionUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SectionResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Section",
+    "tags": [
+     "Program Reviews"
+    ]
+   }
+  },
+  "/api/reviews/{review_id}/submit": {
+   "post": {
+    "description": "Submit a program review for approval.",
+    "operationId": "submit_review_api_reviews__review_id__submit_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "review_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Review Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReviewResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Submit Review",
+    "tags": [
+     "Program Reviews"
+    ]
+   }
+  },
+  "/api/reviews/{review_id}/validate": {
+   "post": {
+    "description": "Submit PROC validation scoring for a review.\nOnly PROC and Admin roles can validate.",
+    "operationId": "validate_review_api_reviews__review_id__validate_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "review_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Review Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ValidationCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ValidationResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Validate Review",
+    "tags": [
+     "Validation"
+    ]
+   }
+  },
+  "/api/reviews/{review_id}/validation-scores": {
+   "get": {
+    "description": "Get all validation scores for a review.",
+    "operationId": "get_validation_scores_api_reviews__review_id__validation_scores_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "review_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Review Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ValidationResponse"
+         },
+         "title": "Response Get Validation Scores Api Reviews  Review Id  Validation Scores Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Validation Scores",
+    "tags": [
+     "Validation"
+    ]
+   }
+  }
+ }
+}

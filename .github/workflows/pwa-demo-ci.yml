@@ -65,6 +65,9 @@ jobs:
       - name: Worker coverage
         run: npm run test:worker
 
+      - name: Release tooling tests
+        run: npm run test:scripts
+
       - name: AI evaluation harness
         run: npm run test:eval
 

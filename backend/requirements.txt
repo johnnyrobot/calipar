@@ -1,7 +1,6 @@
 # FastAPI and server
 fastapi==0.138.1
 uvicorn[standard]==0.27.1
-python-multipart==0.0.9
 
 # Database
 # sqlmodel bumped to 0.0.39 for pydantic 2.13.x compatibility (0.0.14 caps pydantic)
@@ -16,7 +15,7 @@ google-genai>=1.0.0
 firebase-admin==7.4.0
 
 # Utilities
-python-dotenv==1.0.1
+python-dotenv==1.2.5
 pydantic[email]==2.13.4
 pydantic-settings==2.14.2
 # httpx pinned to match firebase-admin 7.4.0 (which requires httpx==0.28.1)
@@ -25,7 +24,3 @@ httpx==0.28.1
 # Data processing
 pandas==2.2.0
 openpyxl==3.1.2
-
-# Testing
-pytest==8.0.0
-pytest-asyncio==0.21.1
