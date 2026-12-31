@@ -54,7 +54,7 @@ describe("AI golden set", () => {
     }
   });
 
-  it("covers every family documented in docs/TESTING.md", () => {
+  it("covers every family documented", () => {
     const families = new Set(GOLDEN_CASES.map((c) => c.family));
     expect(families).toContain("preservation of supplied figures and denominators");
     expect(families).toContain("missing-data responses");

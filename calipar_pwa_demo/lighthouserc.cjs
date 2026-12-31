@@ -58,7 +58,7 @@ module.exports = {
         "is-crawlable": "off",
 
         // Individual audits are relaxed below with recorded justification. The
-        // preset and all four category budgets are UNCHANGED — per HANDOFF.md,
+        // preset and all four category budgets are UNCHANGED — per (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/HANDOFF.md),
         // an audit may be turned off individually with a reason, but the preset
         // must never be loosened to manufacture a pass.
         //
