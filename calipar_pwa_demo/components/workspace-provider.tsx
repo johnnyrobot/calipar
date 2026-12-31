@@ -59,7 +59,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     try {
       // One reading of the workspace, derived in process. Two reads could
       // disagree with each other between a write and a render — see
-      // docs/adr/0001-derivations-read-the-workspace-once.md.
+      // (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/docs/adr/0001-derivations-read-the-workspace-once.md).
       const data = await readWorkspace();
       setState({ status: "ready", data, derived: deriveWorkspace(data) });
     } catch (error) {

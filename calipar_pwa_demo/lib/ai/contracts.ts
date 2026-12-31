@@ -17,7 +17,7 @@ export const AI_LIMITS = {
   // because `historyMessageCharacters` is derived from it — see above.
   chatMaxTokens: 700,
   // Output ceilings. Legitimate replies are capped upstream at `chatMaxTokens`
-  // (a few KiB); these bound a hostile or broken provider, per AGENTS.md:126-128.
+  // (a few KiB); these bound a hostile or broken provider, per (removed in e11a15f; read with git show e11a15f^:calipar_pwa_demo/AGENTS.md):126-128.
   streamBytes: 256 * 1024,
   streamLineCharacters: 64 * 1024,
   streamEvents: 2_000,
