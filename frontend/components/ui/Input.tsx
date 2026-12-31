@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, InputHTMLAttributes, TextareaHTMLAttributes, SelectHTMLAttributes, ReactNode } from 'react';
+import { forwardRef, InputHTMLAttributes, TextareaHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 // Base styles for all inputs
@@ -125,115 +125,5 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   }
 );
 Textarea.displayName = 'Textarea';
-
-// ============ Select ============
-export interface SelectOption {
-  value: string;
-  label: string;
-  disabled?: boolean;
-}
-
-export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'children'> {
-  label?: string;
-  error?: string;
-  helperText?: string;
-  options: SelectOption[];
-  placeholder?: string;
-}
-
-export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ className, label, error, helperText, options, placeholder, id, required, ...props }, ref) => {
-    const inputId = id || label?.toLowerCase().replace(/\s+/g, '-');
-
-    return (
-      <div className="w-full">
-        {label && (
-          <label htmlFor={inputId} className="block text-sm font-medium text-brand-text mb-1">
-            {label}
-            {required && <span className="text-destructive ml-1">*</span>}
-          </label>
-        )}
-        <select
-          ref={ref}
-          id={inputId}
-          className={cn(
-            baseInputStyles,
-            error ? errorStyles : normalStyles,
-            'appearance-none bg-no-repeat bg-right',
-            'bg-[url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%235B6B80\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'m6 8 4 4 4-4\'/%3E%3C/svg%3E")]',
-            'bg-[length:1.5rem_1.5rem] pr-10',
-            className
-          )}
-          aria-invalid={!!error}
-          aria-describedby={error ? `${inputId}-error` : helperText ? `${inputId}-helper` : undefined}
-          {...props}
-        >
-          {placeholder && (
-            <option value="" disabled>
-              {placeholder}
-            </option>
-          )}
-          {options.map((option) => (
-            <option key={option.value} value={option.value} disabled={option.disabled}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-        {error && (
-          <p id={`${inputId}-error`} className="mt-1 text-sm text-destructive">
-            {error}
-          </p>
-        )}
-        {helperText && !error && (
-          <p id={`${inputId}-helper`} className="mt-1 text-sm text-brand-muted">
-            {helperText}
-          </p>
-        )}
-      </div>
-    );
-  }
-);
-Select.displayName = 'Select';
-
-// ============ Checkbox ============
-export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
-  label: string;
-  description?: string;
-  error?: string;
-}
-
-export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
-  ({ className, label, description, error, id, ...props }, ref) => {
-    const inputId = id || label.toLowerCase().replace(/\s+/g, '-');
-
-    return (
-      <div className="flex items-start">
-        <div className="flex items-center h-5">
-          <input
-            ref={ref}
-            id={inputId}
-            type="checkbox"
-            className={cn(
-              'h-4 w-4 rounded border-brand-line text-brand-primary accent-brand-primary',
-              'focus:ring-2 focus:ring-brand-primary focus:ring-offset-2',
-              'disabled:opacity-50 disabled:cursor-not-allowed',
-              className
-            )}
-            aria-invalid={!!error}
-            {...props}
-          />
-        </div>
-        <div className="ml-3 text-sm">
-          <label htmlFor={inputId} className="font-medium text-brand-text cursor-pointer">
-            {label}
-          </label>
-          {description && <p className="text-brand-muted">{description}</p>}
-          {error && <p className="text-destructive mt-1">{error}</p>}
-        </div>
-      </div>
-    );
-  }
-);
-Checkbox.displayName = 'Checkbox';
 
 export default Input;

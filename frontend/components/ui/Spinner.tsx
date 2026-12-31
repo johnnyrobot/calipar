@@ -81,13 +81,4 @@ export function FullPageSpinner({ label = 'Loading...' }: FullPageSpinnerProps) 
   );
 }
 
-export interface InlineSpinnerProps {
-  /** Size of the spinner */
-  size?: 'sm' | 'md';
-}
-
-export function InlineSpinner({ size = 'sm' }: InlineSpinnerProps) {
-  return <Spinner size={size} variant="gray" />;
-}
-
 export default Spinner;
