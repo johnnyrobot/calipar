@@ -5,7 +5,7 @@
 @layer base {
   :root {
     /* Maritime "instrument deck" palette mapped onto shadcn tokens.
-       See docs/DESIGN_HANDOFF.md §4 for the source hex values. */
+       See (removed in e11a15f; read with git show e11a15f^:docs/DESIGN_HANDOFF.md) §4 for the source hex values. */
     --background: 216 48% 97%; /* ground #F3F6FB (sea-fog) */
     --foreground: 212 45% 16%; /* text  #16273A */
     --card: 0 0% 100%; /* surface #FFFFFF */

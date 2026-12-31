@@ -45,7 +45,7 @@ const config: Config = {
         },
         // Maritime "instrument deck" brand palette (the new identity).
         // Replaces the old institution-specific lamc-* tokens (removed after
-        // usages are migrated). See docs/DESIGN_HANDOFF.md §4.
+        // usages are migrated). See (removed in e11a15f; read with git show e11a15f^:docs/DESIGN_HANDOFF.md) §4.
         ground: '#F3F6FB', // app background (sea-fog)
         surface: {
           DEFAULT: '#FFFFFF', // cards
