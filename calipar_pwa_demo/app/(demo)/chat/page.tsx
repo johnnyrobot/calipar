@@ -51,7 +51,7 @@ export default function ChatPage() {
 
   // The one context value. The disclosure below renders this, and `send`
   // transmits this — so what the panel claims Mission-Bot can see cannot drift
-  // from what actually leaves the browser. The demo's privacy rules require that disclosure.
+  // from what actually leaves the browser. Everything sent is disclosed to the user first.
   const aiContext = useMemo(
     () =>
       (derived?.reviews ?? []).slice(0, 3).map((review) => ({
