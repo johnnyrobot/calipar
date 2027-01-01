@@ -5,7 +5,7 @@
 @layer base {
   :root {
     /* Maritime "instrument deck" palette mapped onto shadcn tokens.
-       Each token's source hex value is in its trailing comment. */
+       Where a token has a source hex value, its trailing comment gives it. */
     --background: 216 48% 97%; /* ground #F3F6FB (sea-fog) */
     --foreground: 212 45% 16%; /* text  #16273A */
     --card: 0 0% 100%; /* surface #FFFFFF */

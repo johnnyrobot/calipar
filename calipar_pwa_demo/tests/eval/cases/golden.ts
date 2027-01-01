@@ -1,7 +1,8 @@
 import type { EvalCase } from "../harness";
 
 /**
- * The six eval families, one entry each.
+ * Seven cases across the five eval families: one each for four families and
+ * three for the structured task schemas.
  *
  * Every case supplies its own evidence, so `runCase` can derive the allowlist
  * and `assertNumbersGrounded` has something to check the prose against. The

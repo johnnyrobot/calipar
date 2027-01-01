@@ -44,8 +44,7 @@ const config: Config = {
           foreground: 'hsl(var(--card-foreground))',
         },
         // Maritime "instrument deck" brand palette (the new identity).
-        // Replaces the old institution-specific lamc-* tokens (removed after
-        // usages are migrated).
+        // Replaces the old institution-specific lamc-* tokens.
         ground: '#F3F6FB', // app background (sea-fog)
         surface: {
           DEFAULT: '#FFFFFF', // cards
