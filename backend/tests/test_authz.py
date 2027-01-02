@@ -56,10 +56,10 @@ class World:
             self.dept_b = Organization(name="Dept B", type=OrganizationType.DEPARTMENT)
             s.add(self.dept_a); s.add(self.dept_b); s.commit()
             s.refresh(self.dept_a); s.refresh(self.dept_b)
-            self.fac_a = User(email=f"faca_{uuid4()}@e.edu", full_name="Fac A",
+            self.fac_a = User(email=f"faca_{uuid4()}@example.edu", full_name="Fac A",
                               role=UserRole.FACULTY, department_id=self.dept_a.id,
                               firebase_uid=f"u{uuid4()}")
-            self.chair = User(email=f"chair_{uuid4()}@e.edu", full_name="Chair",
+            self.chair = User(email=f"chair_{uuid4()}@example.edu", full_name="Chair",
                               role=UserRole.CHAIR, firebase_uid=f"u{uuid4()}")
             s.add(self.fac_a); s.add(self.chair); s.commit()
             s.refresh(self.fac_a); s.refresh(self.chair)
@@ -141,7 +141,7 @@ def test_funding_requires_budget_authority():
                                      json={"is_funded": True}).status_code == 403
     # a PROC user can fund
     with Session(_engine) as s:
-        proc = User(email=f"proc_{uuid4()}@e.edu", full_name="Proc", role=UserRole.PROC,
+        proc = User(email=f"proc_{uuid4()}@example.edu", full_name="Proc", role=UserRole.PROC,
                     firebase_uid=f"u{uuid4()}")
         s.add(proc); s.commit(); s.refresh(proc)
     assert _client_as(proc).patch(f"/api/resources/{rid}/fund",

@@ -275,10 +275,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
       // Demo account definitions
       const demoAccounts: Record<string, { email: string; role: string; full_name: string; department_id: string }> = {
-        'demo-faculty-001': { email: 'faculty@ccc.edu', role: 'Faculty', full_name: 'Demo Faculty', department_id: 'dept-math-001' },
-        'demo-chair-001': { email: 'chair@ccc.edu', role: 'Chair', full_name: 'Demo Chair', department_id: 'dept-math-001' },
-        'demo-dean-001': { email: 'dean@ccc.edu', role: 'Dean', full_name: 'Demo Dean', department_id: 'div-stem-001' },
-        'demo-admin-001': { email: 'admin@ccc.edu', role: 'Admin', full_name: 'Demo Admin', department_id: 'college-001' },
+        'demo-faculty-001': { email: 'faculty@example.edu', role: 'Faculty', full_name: 'Demo Faculty', department_id: 'dept-math-001' },
+        'demo-chair-001': { email: 'chair@example.edu', role: 'Chair', full_name: 'Demo Chair', department_id: 'dept-math-001' },
+        'demo-dean-001': { email: 'dean@example.edu', role: 'Dean', full_name: 'Demo Dean', department_id: 'div-stem-001' },
+        'demo-admin-001': { email: 'admin@example.edu', role: 'Admin', full_name: 'Demo Admin', department_id: 'college-001' },
       };
 
       try {

@@ -105,12 +105,13 @@ Demo users (with "demo" in email) get:
 
 ## Development
 
-**Login with demo accounts:**
-- Faculty: `demo-faculty@college.edu`
-- Chair: `demo-chair@college.edu`
-- Dean: `demo-dean@college.edu`
-- Admin: `demo-admin@college.edu`
-- PROC: `demo-proc@college.edu`
+**Login with the seeded dev accounts** (click a role on the sign-in page, or type the address):
+- Faculty: `faculty@example.edu`
+- Chair: `chair@example.edu`
+- Dean: `dean@example.edu`
+- Admin: `admin@example.edu`
+
+The `demo-` addresses (`demo-faculty@example.edu` and so on) belong to demo mode and its separate database, described above.
 
 **API Documentation:**
 - Swagger UI: http://localhost:8000/docs

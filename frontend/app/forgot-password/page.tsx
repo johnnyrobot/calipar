@@ -207,7 +207,7 @@ function ForgotPasswordForm() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@ccc.edu"
+                  placeholder="you@example.edu"
                   required
                   disabled={isLoading}
                   autoComplete="email"
@@ -237,17 +237,6 @@ function ForgotPasswordForm() {
               </Link>
             </p>
           </div>
-
-          {/* Footer Link */}
-          <p className="text-center text-sm text-brand-muted mt-6">
-            Need help?{' '}
-            <a
-              href="mailto:support@ccc.edu"
-              className="text-brand-primary hover:underline"
-            >
-              Contact Support
-            </a>
-          </p>
         </div>
       </main>
     </div>
