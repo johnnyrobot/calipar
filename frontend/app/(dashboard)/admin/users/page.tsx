@@ -93,7 +93,7 @@ export default function UserManagementPage() {
     {
       id: '1',
       fullName: 'Michael Williams',
-      email: 'michael.williams@ccc.edu',
+      email: 'michael.williams@example.edu',
       role: 'admin',
       department: 'Administration',
       status: 'active',
@@ -103,7 +103,7 @@ export default function UserManagementPage() {
     {
       id: '2',
       fullName: 'Sarah Johnson',
-      email: 'sarah.johnson@ccc.edu',
+      email: 'sarah.johnson@example.edu',
       role: 'dean',
       department: 'Academic Affairs',
       status: 'active',
@@ -113,7 +113,7 @@ export default function UserManagementPage() {
     {
       id: '3',
       fullName: 'Robert Chen',
-      email: 'robert.chen@ccc.edu',
+      email: 'robert.chen@example.edu',
       role: 'chair',
       department: 'Mathematics',
       status: 'active',
@@ -123,7 +123,7 @@ export default function UserManagementPage() {
     {
       id: '4',
       fullName: 'Maria Garcia',
-      email: 'maria.garcia@ccc.edu',
+      email: 'maria.garcia@example.edu',
       role: 'faculty',
       department: 'Biology',
       status: 'active',
@@ -133,7 +133,7 @@ export default function UserManagementPage() {
     {
       id: '5',
       fullName: 'James Thompson',
-      email: 'james.thompson@ccc.edu',
+      email: 'james.thompson@example.edu',
       role: 'faculty',
       department: 'English',
       status: 'active',
@@ -143,7 +143,7 @@ export default function UserManagementPage() {
     {
       id: '6',
       fullName: 'Jennifer Martinez',
-      email: 'jennifer.martinez@ccc.edu',
+      email: 'jennifer.martinez@example.edu',
       role: 'proc',
       department: 'Office of Institutional Effectiveness',
       status: 'active',
@@ -153,7 +153,7 @@ export default function UserManagementPage() {
     {
       id: '7',
       fullName: 'David Lee',
-      email: 'david.lee@ccc.edu',
+      email: 'david.lee@example.edu',
       role: 'chair',
       department: 'Computer Science',
       status: 'inactive',
@@ -163,7 +163,7 @@ export default function UserManagementPage() {
     {
       id: '8',
       fullName: 'Lisa Anderson',
-      email: 'lisa.anderson@ccc.edu',
+      email: 'lisa.anderson@example.edu',
       role: 'faculty',
       department: 'Chemistry',
       status: 'pending',
@@ -173,7 +173,7 @@ export default function UserManagementPage() {
     {
       id: '9',
       fullName: 'Kevin Brown',
-      email: 'kevin.brown@ccc.edu',
+      email: 'kevin.brown@example.edu',
       role: 'faculty',
       department: 'Physics',
       status: 'active',
@@ -183,7 +183,7 @@ export default function UserManagementPage() {
     {
       id: '10',
       fullName: 'Amanda Wilson',
-      email: 'amanda.wilson@ccc.edu',
+      email: 'amanda.wilson@example.edu',
       role: 'dean',
       department: 'Student Services',
       status: 'active',
@@ -600,7 +600,7 @@ export default function UserManagementPage() {
             <label className="block text-sm font-medium text-brand-text mb-1">Email Address</label>
             <Input
               type="email"
-              placeholder="user@ccc.edu"
+              placeholder="user@example.edu"
               value={formData.email}
               onChange={(e) => setFormData((f) => ({ ...f, email: e.target.value }))}
             />

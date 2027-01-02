@@ -106,11 +106,11 @@ Demo users (with "demo" in email) get:
 ## Development
 
 **Login with demo accounts:**
-- Faculty: `demo-faculty@college.edu`
-- Chair: `demo-chair@college.edu`
-- Dean: `demo-dean@college.edu`
-- Admin: `demo-admin@college.edu`
-- PROC: `demo-proc@college.edu`
+- Faculty: `demo-faculty@example.edu`
+- Chair: `demo-chair@example.edu`
+- Dean: `demo-dean@example.edu`
+- Admin: `demo-admin@example.edu`
+- PROC: `demo-proc@example.edu`
 
 **API Documentation:**
 - Swagger UI: http://localhost:8000/docs

@@ -96,33 +96,33 @@ def seed_users(session: Session):
     users = [
         {
             "firebase_uid": "demo-faculty-001",
-            "email": "faculty@ccc.edu",
+            "email": "faculty@example.edu",
             "full_name": "Maria Garcia",
             "role": UserRole.FACULTY,
             "department_id": math_dept.id if math_dept else None,
         },
         {
             "firebase_uid": "demo-chair-001",
-            "email": "chair@ccc.edu",
+            "email": "chair@example.edu",
             "full_name": "David Chen",
             "role": UserRole.CHAIR,
             "department_id": math_dept.id if math_dept else None,
         },
         {
             "firebase_uid": "demo-dean-001",
-            "email": "dean@ccc.edu",
+            "email": "dean@example.edu",
             "full_name": "Sarah Johnson",
             "role": UserRole.DEAN,
         },
         {
             "firebase_uid": "demo-admin-001",
-            "email": "admin@ccc.edu",
+            "email": "admin@example.edu",
             "full_name": "Michael Williams",
             "role": UserRole.ADMIN,
         },
         {
             "firebase_uid": "demo-proc-001",
-            "email": "proc@ccc.edu",
+            "email": "proc@example.edu",
             "full_name": "Jennifer Lee",
             "role": UserRole.PROC,
         },

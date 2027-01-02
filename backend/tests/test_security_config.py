@@ -59,7 +59,7 @@ def test_seed_blocked_in_production(monkeypatch):
     with TestClient(app) as client:
         # sanity: works in development
         ok = client.post("/api/auth/seed", json={
-            "firebase_uid": f"dev-seed", "email": "devseed@e.edu",
+            "firebase_uid": f"dev-seed", "email": "devseed@example.edu",
             "full_name": "Dev Seed", "role": "faculty",
         })
         assert ok.status_code == 200
@@ -68,7 +68,7 @@ def test_seed_blocked_in_production(monkeypatch):
         get_settings.cache_clear()
         try:
             blocked = client.post("/api/auth/seed", json={
-                "firebase_uid": "attacker", "email": "attacker@e.edu",
+                "firebase_uid": "attacker", "email": "attacker@example.edu",
                 "full_name": "Attacker", "role": "admin",
             })
             assert blocked.status_code == 404

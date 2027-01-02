@@ -36,7 +36,7 @@ export default function SettingsPage() {
   // Profile state
   const [profile, setProfile] = useState({
     fullName: user?.full_name || 'Demo User',
-    email: user?.email || 'user@ccc.edu',
+    email: user?.email || 'user@example.edu',
     phone: '(818) 555-0123',
     department: 'Biology Department',
     title: 'Professor',

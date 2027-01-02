@@ -56,8 +56,8 @@ export default function SystemSettingsPage() {
     academicYear: '2024-2025',
     timezone: 'America/Los_Angeles',
     emailFromName: 'CALIPAR Platform',
-    emailFromAddress: 'noreply@ccc.edu',
-    supportEmail: 'calipar-support@ccc.edu',
+    emailFromAddress: 'noreply@example.edu',
+    supportEmail: 'calipar-support@example.edu',
     maintenanceMode: false,
   });
 

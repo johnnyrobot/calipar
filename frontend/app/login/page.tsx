@@ -32,10 +32,10 @@ function LoginForm() {
 
   // Demo accounts for development
   const demoAccounts = [
-    { role: 'Faculty', email: 'faculty@ccc.edu', uid: 'demo-faculty-001' },
-    { role: 'Chair', email: 'chair@ccc.edu', uid: 'demo-chair-001' },
-    { role: 'Dean', email: 'dean@ccc.edu', uid: 'demo-dean-001' },
-    { role: 'Admin', email: 'admin@ccc.edu', uid: 'demo-admin-001' },
+    { role: 'Faculty', email: 'faculty@example.edu', uid: 'demo-faculty-001' },
+    { role: 'Chair', email: 'chair@example.edu', uid: 'demo-chair-001' },
+    { role: 'Dean', email: 'dean@example.edu', uid: 'demo-dean-001' },
+    { role: 'Admin', email: 'admin@example.edu', uid: 'demo-admin-001' },
   ];
 
   // Redirect if already authenticated
@@ -134,7 +134,7 @@ function LoginForm() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@ccc.edu"
+                  placeholder="you@example.edu"
                   required
                   disabled={isLoading}
                 />
@@ -209,14 +209,6 @@ function LoginForm() {
               </p>
             </div>
           </div>
-
-          {/* Footer Link */}
-          <p className="text-center text-sm text-brand-muted mt-6">
-            Need help?{' '}
-            <a href="mailto:support@ccc.edu" className="text-brand-primary hover:underline">
-              Contact Support
-            </a>
-          </p>
         </div>
       </main>
     </div>
